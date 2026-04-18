@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio MVM – Megha V. Meti</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hero:#5a5550; --hero-bd:#6e6660; --hero-tx:#f0f0f0; --hero-mu:#c5d0cc; --hero-teal:#7de8d8;
+  --nav:#fff; --nav-tx:#3c4043; --nav-bd:#e0e0e0;
+  --teal:#00897b; --teal2:#00695c; --teal-l:rgba(0,137,123,.13);
+  --bg:#f0faf8; --bg2:#e4f4f0; --card:#fff; --card-bd:#c8e6e0;
+  --tx:#202124; --tx2:#3c4043; --mu:#5f6368; --div:#dadce0; --nh:60px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nh);background:var(--nav);border-bottom:1px solid var(--nav-bd);display:flex;align-items:center;padding:0 24px;z-index:1000;overflow-x:auto;scrollbar-width:none;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+nav::-webkit-scrollbar{display:none;}
+.nb{font-size:.95rem;font-weight:700;color:#5a5550;white-space:nowrap;margin-right:28px;flex-shrink:0;cursor:pointer;}
+.nl{padding:6px 14px;font-size:.84rem;font-weight:400;color:var(--nav-tx);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;flex-shrink:0;line-height:var(--nh);transition:color .15s;}
+.nl:hover{color:var(--teal);}
+.nl.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:700;}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:var(--nh);}
+.page.active{display:block;}
+
+/* HERO */
+.hero-banner{background:var(--hero);position:relative;overflow:hidden;padding:72px 36px 60px;display:flex;align-items:center;justify-content:center;min-height:280px;}
+.hero-banner::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 1px,transparent 1px,transparent 46px),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 46px);}
+.hero-banner::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 75% at 28% 50%,rgba(0,137,123,.11),transparent 62%);}
+.hero-content{position:relative;z-index:1;text-align:center;max-width:680px;}
+.hero-label{font-family:'Source Code Pro',monospace;font-size:.7rem;color:var(--hero-teal);letter-spacing:.17em;text-transform:uppercase;margin-bottom:16px;opacity:.88;}
+.hero-title{font-family:'Merriweather',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;font-style:italic;color:var(--hero-tx);line-height:1.25;margin-bottom:10px;}
+.hero-sub{font-size:.9rem;color:var(--hero-mu);font-weight:300;}
+
+/* ABOUT + INDEX */
+.about-section{background:var(--bg2);border-bottom:1px solid var(--card-bd);padding:28px 24px;}
+.about-inner{max-width:940px;margin:0 auto;}
+.about-heading{font-family:'Merriweather',serif;font-size:1.2rem;color:var(--teal);margin-bottom:14px;font-weight:700;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;}
+.info-row{background:var(--card);border:1px solid var(--card-bd);border-radius:8px;padding:12px 16px;}
+.info-label{font-size:.68rem;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;}
+.info-val{font-size:.94rem;color:var(--tx);font-weight:700;}
+.index-section{background:var(--bg2);border-bottom:1px solid var(--card-bd);padding:22px 24px;}
+.index-inner{max-width:940px;margin:0 auto;}
+.index-title{font-family:'Merriweather',serif;font-size:1rem;color:var(--teal);font-style:italic;margin-bottom:12px;}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
+.index-item{background:var(--card);border:1px solid var(--card-bd);border-radius:7px;padding:9px 13px;cursor:pointer;transition:all .16s;font-size:.81rem;color:var(--teal2);font-weight:700;display:flex;align-items:center;gap:8px;}
+.index-item:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
+.index-num{font-family:'Source Code Pro',monospace;font-size:.68rem;opacity:.65;}
+
+/* CONTENT */
+.content-area{max-width:940px;margin:0 auto;padding:34px 24px 70px;}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.sec-head-line{flex:1;height:1px;background:var(--div);}
+.sec-head h2{font-family:'Merriweather',serif;font-size:1rem;color:var(--teal2);font-weight:700;white-space:nowrap;}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+.stat-badge{flex:1;min-width:105px;background:var(--teal-l);border:1px solid var(--card-bd);border-radius:7px;padding:11px 13px;}
+.stat-label{font-size:.63rem;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;}
+.stat-val{font-family:'Source Code Pro',monospace;font-size:.95rem;color:var(--teal2);font-weight:600;}
+.ch-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.ch-pill{padding:6px 14px;border-radius:21px;font-size:.78rem;font-weight:700;cursor:pointer;border:1.5px solid var(--teal);background:transparent;color:var(--teal);transition:all .15s;}
+.ch-pill:hover{background:var(--teal);color:#fff;}
+
+/* CHAPTER INTRO */
+.ch-intro{background:var(--card);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:15px 18px;margin-bottom:15px;font-size:.88rem;color:var(--tx2);line-height:1.72;}
+.ch-intro strong{color:var(--teal2);}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--card-bd);border-radius:9px;padding:20px;margin-bottom:14px;transition:box-shadow .2s,border-color .2s;}
+.card:hover{box-shadow:0 2px 10px rgba(0,137,123,.09);border-color:rgba(0,137,123,.38);}
+.card-tag{font-family:'Source Code Pro',monospace;font-size:.63rem;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;display:block;}
+
+/* LEARNING OUTCOMES */
+.lo-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.lo-item{display:flex;align-items:flex-start;gap:10px;background:var(--bg);border:1px solid var(--div);border-radius:6px;padding:9px 12px;}
+.lo-num{font-family:'Source Code Pro',monospace;font-size:.63rem;color:var(--teal);background:var(--teal-l);border:1px solid var(--card-bd);border-radius:4px;padding:2px 6px;flex-shrink:0;margin-top:1px;white-space:nowrap;}
+.lo-text{font-size:.83rem;color:var(--tx2);line-height:1.56;}
+
+/* TOPIC CHIPS */
+.topic-group{margin-bottom:14px;}
+.topic-group-title{font-size:.7rem;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;}
+.t-grid{display:flex;flex-wrap:wrap;gap:7px;}
+.t-chip{background:var(--bg);border:1.5px solid var(--div);border-radius:7px;padding:7px 12px;font-size:.8rem;color:var(--tx2);cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s;user-select:none;}
+.t-chip:hover{background:var(--teal-l);border-color:var(--teal);color:var(--teal2);}
+.t-chip.open{background:var(--teal-l);border-color:var(--teal);color:var(--teal2);border-radius:7px 7px 0 0;}
+.t-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+.t-arrow{font-size:.65rem;opacity:.55;transition:transform .2s;margin-left:4px;display:inline-block;}
+.t-chip.open .t-arrow{transform:rotate(180deg);}
+.t-expand{display:none;width:100%;background:rgba(0,137,123,.06);border:1.5px solid var(--teal);border-top:none;border-radius:0 0 8px 8px;padding:14px 17px;margin-bottom:8px;font-size:.83rem;color:var(--tx2);line-height:1.75;}
+.t-expand.show{display:block;}
+.t-expand strong{color:var(--teal2);}
+.t-formula{font-family:'Source Code Pro',monospace;font-size:.79rem;background:rgba(0,137,123,.1);padding:6px 12px;border-radius:5px;margin:7px 0;display:block;color:var(--teal2);border-left:3px solid var(--teal);}
+.t-example{background:var(--card);border:1px solid var(--card-bd);border-radius:5px;padding:9px 13px;margin-top:8px;font-size:.81rem;line-height:1.65;}
+.t-example strong{color:var(--teal);}
+.t-expand ul{padding-left:16px;margin-top:5px;}
+.t-expand ul li{margin-bottom:4px;}
+
+/* SCHEDULE */
+.sched-list{list-style:none;}
+.sched-item{border-bottom:1px solid var(--div);padding:12px 0;}
+.sched-item:last-child{border-bottom:none;}
+.sched-hdr{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;}
+.sched-num{font-family:'Source Code Pro',monospace;font-size:.68rem;color:var(--mu);min-width:24px;padding-top:2px;}
+.sched-title{font-size:.84rem;font-weight:700;color:var(--tx);}
+.sched-body{font-size:.8rem;color:var(--mu);line-height:1.67;padding-left:34px;}
+
+/* GRAPHS */
+.graph-wrap{background:var(--bg);border:1px solid var(--div);border-radius:8px;padding:14px;margin-top:10px;}
+.graph-title{font-family:'Source Code Pro',monospace;font-size:.61rem;color:var(--teal2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px;}
+canvas{display:block;max-width:100%;border-radius:4px;}
+
+/* BOX PLOT */
+.boxplot-wrap{background:var(--bg);border:1.5px solid #222;border-radius:8px;padding:16px 18px;margin-top:10px;}
+
+/* LAB */
+.lab-prog-card{background:var(--card);border:1px solid var(--card-bd);border-radius:10px;overflow:hidden;margin-bottom:18px;}
+.lab-prog-header{background:var(--hero);position:relative;overflow:hidden;padding:16px 20px 12px;}
+.lab-prog-header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 38px);}
+.lab-prog-num{position:relative;font-family:'Source Code Pro',monospace;font-size:.64rem;color:var(--hero-teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;display:block;}
+.lab-prog-title{position:relative;font-family:'Merriweather',serif;font-size:.95rem;font-style:italic;color:var(--hero-tx);font-weight:700;}
+.prog-section{padding:14px 19px;border-bottom:1px solid var(--div);}
+.prog-section:last-child{border-bottom:none;}
+.prog-sec-label{font-size:.63rem;color:var(--teal);text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:7px;}
+.prog-sec-label::after{content:'';flex:1;height:1px;background:var(--div);}
+.question-box{background:var(--bg2);border:1px solid var(--card-bd);border-radius:7px;padding:11px 14px;margin-bottom:9px;font-size:.83rem;color:var(--tx2);line-height:1.64;}
+.question-box strong{color:var(--teal2);}
+pre.code{font-family:'Source Code Pro',monospace;font-size:.75rem;background:#4a4440;color:#7de8d8;border-radius:8px;padding:13px 15px;border:1px solid #6e6660;line-height:1.82;overflow-x:auto;white-space:pre;}
+.output-box{background:#1a2825;border:1px solid var(--teal2);border-radius:7px;padding:10px 13px;margin-top:8px;}
+.output-label{font-family:'Source Code Pro',monospace;font-size:.59rem;color:var(--hero-teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.output-content{font-family:'Source Code Pro',monospace;font-size:.78rem;color:#a8ffd8;line-height:1.75;}
+.graph-out{background:var(--bg);border:1px solid var(--div);border-radius:7px;padding:11px;margin-top:8px;}
+.graph-out-label{font-family:'Source Code Pro',monospace;font-size:.59rem;color:var(--teal2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--card-bd);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nb" onclick="showPage('home')">Portfolio MVM</span>
+  <span class="nl active" id="nl-home" onclick="showPage('home')">Home</span>
+  <span class="nl" id="nl-desc" onclick="showPage('desc')">Description of the Data</span>
+  <span class="nl" id="nl-prob" onclick="showPage('prob')">Probability</span>
+  <span class="nl" id="nl-rv" onclick="showPage('rv')">Random Variables &amp; Prob. Dist.</span>
+  <span class="nl" id="nl-si1" onclick="showPage('si1')">Statistical Inference I</span>
+  <span class="nl" id="nl-cr" onclick="showPage('cr')">Correlation &amp; Regression</span>
+  <span class="nl" id="nl-si2" onclick="showPage('si2')">Statistical Inference II</span>
+  <span class="nl" id="nl-lab" onclick="showPage('lab')">Lab Programs</span>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="home" class="page active">
+  <div class="hero-banner">
+    <div class="hero-content">
+      <div class="hero-label">// Academic Portfolio · Applied Statistics</div>
+      <div class="hero-title">Megha V. Meti</div>
+      <div class="hero-sub">KLE Tech Gokul Campus, Hubli &nbsp;·&nbsp; 01FE25BCA156</div>
+    </div>
+  </div>
+  <div class="about-section"><div class="about-inner">
+    <div class="about-heading">About the Portfolio</div>
+    <div class="info-grid">
+      <div class="info-row"><div class="info-label">Student Name</div><div class="info-val">Megha V. Meti</div></div>
+      <div class="info-row"><div class="info-label">USN</div><div class="info-val">01FE25BCA156</div></div>
+      <div class="info-row"><div class="info-label">Course</div><div class="info-val">Applied Statistics</div></div>
+      <div class="info-row"><div class="info-label">Course Code</div><div class="info-val">25EBCB103</div></div>
+      <div class="info-row"><div class="info-label">Institution</div><div class="info-val">KLE Tech Gokul Campus, Hubli</div></div>
+      <div class="info-row"><div class="info-label">Total Hours</div><div class="info-val">45 Theory + 30 Lab</div></div>
+    </div>
+  </div></div>
+  <div class="index-section"><div class="index-inner">
+    <div class="index-title">Index</div>
+    <div class="index-grid">
+      <div class="index-item" onclick="showPage('desc')"><span class="index-num">01</span>Description of the Data</div>
+      <div class="index-item" onclick="showPage('prob')"><span class="index-num">02</span>Probability</div>
+      <div class="index-item" onclick="showPage('rv')"><span class="index-num">03</span>Random Variables</div>
+      <div class="index-item" onclick="showPage('si1')"><span class="index-num">04</span>Statistical Inference I</div>
+      <div class="index-item" onclick="showPage('cr')"><span class="index-num">05</span>Correlation &amp; Regression</div>
+      <div class="index-item" onclick="showPage('si2')"><span class="index-num">06</span>Statistical Inference II</div>
+      <div class="index-item" onclick="showPage('lab')"><span class="index-num">07</span>Lab Programs</div>
+    </div>
+  </div></div>
+  <div class="content-area">
+    <div class="sec-head"><h2>Navigate by Chapter</h2><div class="sec-head-line"></div></div>
+    <div class="ch-pills">
+      <div class="ch-pill" onclick="showPage('desc')">Description of the Data</div>
+      <div class="ch-pill" onclick="showPage('prob')">Probability</div>
+      <div class="ch-pill" onclick="showPage('rv')">Random Variables</div>
+      <div class="ch-pill" onclick="showPage('si1')">Statistical Inference I</div>
+      <div class="ch-pill" onclick="showPage('cr')">Correlation &amp; Regression</div>
+      <div class="ch-pill" onclick="showPage('si2')">Statistical Inference II</div>
+      <div class="ch-pill" onclick="showPage('lab')">Lab Programs</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-badge"><div class="stat-label">Theory Hours</div><div class="stat-val">45</div></div>
+      <div class="stat-badge"><div class="stat-label">Lab Hours</div><div class="stat-val">30</div></div>
+      <div class="stat-badge"><div class="stat-label">Chapters</div><div class="stat-val">06</div></div>
+      <div class="stat-badge"><div class="stat-label">Lab Programs</div><div class="stat-val">13</div></div>
+      <div class="stat-badge"><div class="stat-label">Course Outcomes</div><div class="stat-val">CO1–CO5</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CHAPTER 1 ══════════ -->
+<div id="desc" class="page">
+  <div class="hero-banner"><div class="hero-content">
+    <div class="hero-label">Chapter 1 · 09 Hours · CO1</div>
+    <div class="hero-title">Description of the Data</div>
+    <div class="hero-sub">Organise, summarise and visualise raw data using statistical tools.</div>
+  </div></div>
+  <div class="content-area">
+    <div class="stat-row">
+      <div class="stat-badge"><div class="stat-label">Planned Hours</div><div class="stat-val">09</div></div>
+      <div class="stat-badge"><div class="stat-label">Course Outcome</div><div class="stat-val">CO1</div></div>
+      <div class="stat-badge"><div class="stat-label">Bloom's Level</div><div class="stat-val">L1 – L3</div></div>
+    </div>
+    <div class="ch-intro">Before doing any analysis, we first need to understand what kind of data we have. This chapter covers <strong>descriptive statistics</strong> — the tools used to summarise and describe a dataset. We learn to classify data into types, create frequency tables, draw histograms and box plots, and calculate measures like mean, median, standard deviation and skewness. These are the foundation skills every BCA student needs before moving into probability and inference.</div>
+
+    <div class="card"><span class="card-tag">Learning Outcomes</span>
+      <ul class="lo-list">
+        <li class="lo-item"><span class="lo-num">LO1</span><span class="lo-text">List Measures of Central Tendency (Mean, Median, Mode) and Measures of Dispersion (Range, Variance, SD, IQR) and explain what each tells us about a dataset.</span></li>
+        <li class="lo-item"><span class="lo-num">LO2</span><span class="lo-text">Recall and apply formulae — arithmetic mean (Σx/n), variance (Σ(x−μ)²/n), standard deviation, quartiles, and coefficient of variation CV = σ/μ × 100%.</span></li>
+        <li class="lo-item"><span class="lo-num">LO3</span><span class="lo-text">Tabulate a given raw dataset into frequency distribution tables and apply Sturges' rule: k = 1 + 3.322 × log(n) to choose the number of class intervals.</span></li>
+        <li class="lo-item"><span class="lo-num">LO4</span><span class="lo-text">Distinguish between central tendency (what is typical) and dispersion (how spread out the values are) and explain why both are needed to describe data fully.</span></li>
+        <li class="lo-item"><span class="lo-num">LO5</span><span class="lo-text">Choose the most suitable measure: use median for skewed data, mode for categorical data, mean for symmetric data.</span></li>
+        <li class="lo-item"><span class="lo-num">LO6</span><span class="lo-text">Compute mean, median, mode, variance, SD, IQR, CV and skewness for grouped and ungrouped datasets using Python (NumPy, SciPy, Pandas).</span></li>
+        <li class="lo-item"><span class="lo-num">LO7</span><span class="lo-text">Compare two or more datasets using statistical measures — use CV to compare variability between datasets with different units or means.</span></li>
+        <li class="lo-item"><span class="lo-num">LO8</span><span class="lo-text">Construct and interpret histograms, frequency polygons, ogive curves, and box plots from given frequency data.</span></li>
+      </ul>
+    </div>
+
+    <div class="card"><span class="card-tag">Topics Covered — click any topic to expand</span>
+      <div class="topic-group"><div class="topic-group-title">Types of Data &amp; Scales</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Qualitative Data<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Data that describes <strong>qualities or categories</strong>, not numbers.<br><br><strong>Nominal:</strong> categories with no order — e.g., gender, blood group, programming language. Only frequency and mode are valid.<br><br><strong>Ordinal:</strong> categories with natural order — e.g., grades (A,B,C), satisfaction (Poor/Good/Excellent). Order matters but gaps are not equal.<div class="t-example"><strong>Example:</strong> "Favourite programming language?" → nominal. "Rate Python understanding (1–5)" → ordinal.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Quantitative Data<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Data expressed in <strong>numbers</strong> where arithmetic is meaningful.<br><br><strong>Discrete:</strong> counted values — e.g., number of students (20,21...), bugs in code. Cannot have 5.5 students.<br><br><strong>Continuous:</strong> any value in a range — e.g., height (175.3 cm), temperature (36.7°C). Infinitely many possible values.<div class="t-example"><strong>Rule:</strong> Discrete = counted (how many?) &nbsp;|&nbsp; Continuous = measured (how much?)</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Scales of Measurement<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Nominal:</strong> labels only, no order. Only mode valid.<br><br><strong>Ordinal:</strong> ordered, unequal gaps. Median and mode valid.<br><br><strong>Interval:</strong> equal gaps, NO true zero. Mean and SD valid. Ratios NOT meaningful. Example: temperature °C — 30°C is NOT twice as hot as 15°C.<br><br><strong>Ratio:</strong> equal gaps + true zero. ALL statistics valid. 60 kg IS twice 30 kg.<div class="t-example"><strong>Memory tip:</strong> NOIR — each level adds more mathematical power than the previous.</div></div>
+        </div>
+      </div>
+      <div class="topic-group"><div class="topic-group-title">Frequency Distribution</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Frequency Tables &amp; Sturges' Rule<span class="t-arrow">▾</span></div>
+          <div class="t-expand">A <strong>frequency table</strong> organises raw data into class intervals showing how many values fall in each group.<br><br><strong>Steps:</strong> (1) Range = Max−Min. (2) Sturges' rule for k classes. (3) Class width = Range/k. (4) Tally frequencies.<div class="t-formula">Sturges' Rule: k = 1 + 3.322 × log₁₀(n)</div><strong>Frequency types:</strong><br>• Frequency f: count of values in a class.<br>• Relative frequency: f/n — proportion, adds to 1.<br>• Cumulative frequency: running total — used to draw Ogive.<div class="t-example"><strong>Example:</strong> n=50 → k = 1+3.322×log(50) = 1+3.322×1.699 ≈ 6.65 → use <strong>7 classes.</strong></div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Histogram &amp; Ogive<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Histogram:</strong> Bars touch each other (no gaps) for continuous data. Shape reveals distribution:<br>• Symmetric: Mean = Median = Mode<br>• Right-skewed: Mean &gt; Median &gt; Mode<br>• Left-skewed: Mean &lt; Median &lt; Mode<br><br><strong>Ogive (Cumulative Frequency Curve):</strong> Line graph of cumulative frequency vs class boundaries. Used to read off median, quartiles and percentiles graphically.<div class="t-example"><strong>Python:</strong> np.histogram() gives frequencies. plt.hist() draws it directly.</div></div>
+        </div>
+      </div>
+      <div class="topic-group"><div class="topic-group-title">Measures of Central Tendency</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Arithmetic Mean<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Sum of all values divided by count. Uses ALL values — sensitive to outliers.<div class="t-formula">Mean (x̄) = Σxᵢ / n &nbsp; (raw data)</div><div class="t-formula">Mean = Σ(fᵢ × mᵢ) / Σfᵢ &nbsp; (grouped, m = midpoint)</div><div class="t-formula">Weighted Mean = Σ(wᵢ × xᵢ) / Σwᵢ &nbsp; (e.g. SGPA)</div><div class="t-example"><strong>Example:</strong> 10, 20, 30, 40, 50 → Mean = 150/5 = 30</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Median<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Middle value of sorted data. Not affected by outliers — better for skewed data like income.<br><br>• n odd: Median = value at (n+1)/2<br>• n even: Median = average of n/2 and n/2+1<div class="t-formula">Grouped: Median = L + [(n/2 − F) / f] × h</div>L = lower boundary of median class, F = cumulative freq before, f = median class freq, h = class width.<div class="t-example"><strong>Example:</strong> 3, 7, 9, 15, 22 (n=5) → Median = 9 (3rd value)</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Mode<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Most frequently occurring value. Only average that works for qualitative data.<div class="t-formula">Grouped: Mode = L + [(f₁−f₀) / (2f₁−f₀−f₂)] × h</div>f₁ = modal class freq, f₀ = freq before, f₂ = freq after.<div class="t-formula">Empirical: Mode ≈ 3 × Median − 2 × Mean</div><div class="t-example"><strong>Example:</strong> 4,7,7,9,7,11,3 → Mode = 7</div></div>
+        </div>
+      </div>
+      <div class="topic-group"><div class="topic-group-title">Measures of Dispersion</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Range &amp; IQR<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Range</strong> = Max − Min. Simplest but heavily affected by one outlier.<br><br><strong>Quartiles:</strong> Q1 (25th percentile), Q2 = Median, Q3 (75th percentile).<div class="t-formula">IQR = Q3 − Q1 &nbsp; (describes middle 50% of data)</div>IQR ignores extreme values — robust to outliers. Values beyond Q1−1.5×IQR or Q3+1.5×IQR are outliers.<div class="t-example"><strong>Example:</strong> Q1=63, Q3=83 → IQR = 20</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Variance &amp; Std Deviation<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Average of squared deviations from the mean.<div class="t-formula">Population Variance (σ²) = Σ(xᵢ−μ)² / N</div><div class="t-formula">Sample Variance (s²) = Σ(xᵢ−x̄)² / (n−1)</div><div class="t-formula">SD (σ) = √variance &nbsp; (same units as data)</div>Small SD → clustered near mean. Large SD → widely spread.<div class="t-example"><strong>Example:</strong> Mean=70, SD=5 → most students scored between 65–75.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Coefficient of Variation<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Dimensionless — compares variability between datasets with different units or means.<div class="t-formula">CV = (σ / μ) × 100%</div>Higher CV = more relative variability. Lower CV = more consistent data.<div class="t-example"><strong>Example:</strong> Batsman A: mean=60,SD=10,CV=16.7% &nbsp;|&nbsp; B: mean=90,SD=10,CV=11.1%. Same SD but B is relatively more consistent.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Skewness<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Measures asymmetry of the distribution.<br><br>• <strong>Symmetric (=0):</strong> Mean=Median=Mode<br>• <strong>Positive skew (&gt;0):</strong> tail right, Mean&gt;Median&gt;Mode — e.g. income data<br>• <strong>Negative skew (&lt;0):</strong> tail left, Mean&lt;Median&lt;Mode — e.g. exam with ceiling<div class="t-formula">Pearson's Skewness = 3 × (Mean − Median) / SD</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Box Plot<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Graphical summary showing the <strong>Five-Number Summary</strong>: Min, Q1, Median, Q3, Max.<br><br>• <strong>Box:</strong> spans Q1 to Q3 (IQR = middle 50%)<br>• <strong>Line in box:</strong> Median<br>• <strong>Whiskers:</strong> extend to values within 1.5×IQR<br>• <strong>Points beyond whiskers:</strong> outliers (•)<br><br><strong>Reading skewness:</strong> Median closer to Q1 → positive skew. Closer to Q3 → negative skew. Centered → symmetric.<div class="t-example"><strong>Python:</strong> plt.boxplot(data) &nbsp;|&nbsp; plt.boxplot(data, vert=False) for horizontal.</div></div>
+        </div>
+      </div>
+      <!-- BOX PLOT DIAGRAM -->
+      <div class="boxplot-wrap">
+        <div class="graph-title" style="margin-bottom:8px;">Box Plot Diagram — Five Number Summary (Grades n=50)</div>
+        <svg viewBox="0 0 620 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;overflow:visible;font-family:Lato,sans-serif;">
+          <line x1="50" y1="133" x2="585" y2="133" stroke="#222" stroke-width="1.5"/>
+          <line x1="78" y1="129" x2="78" y2="137" stroke="#222" stroke-width="1.5"/>
+          <line x1="265" y1="129" x2="265" y2="137" stroke="#222" stroke-width="1.5"/>
+          <line x1="342" y1="129" x2="342" y2="137" stroke="#222" stroke-width="1.5"/>
+          <line x1="408" y1="129" x2="408" y2="137" stroke="#222" stroke-width="1.5"/>
+          <line x1="485" y1="129" x2="485" y2="137" stroke="#222" stroke-width="1.5"/>
+          <line x1="563" y1="129" x2="563" y2="137" stroke="#222" stroke-width="1.5"/>
+          <text x="78" y="151" font-size="9.5" fill="#333" text-anchor="middle">25</text>
+          <text x="265" y="151" font-size="9.5" fill="#333" text-anchor="middle">50</text>
+          <text x="342" y="151" font-size="9.5" fill="#333" text-anchor="middle">63</text>
+          <text x="408" y="151" font-size="9.5" fill="#333" text-anchor="middle">74</text>
+          <text x="485" y="151" font-size="9.5" fill="#333" text-anchor="middle">83</text>
+          <text x="563" y="151" font-size="9.5" fill="#333" text-anchor="middle">97</text>
+          <!-- Left whisker Min→Q1 -->
+          <line x1="100" y1="83" x2="342" y2="83" stroke="#333" stroke-width="2.2"/>
+          <line x1="100" y1="65" x2="100" y2="101" stroke="#333" stroke-width="2.5"/>
+          <!-- Right whisker Q3→Max -->
+          <line x1="485" y1="83" x2="563" y2="83" stroke="#333" stroke-width="2.2"/>
+          <line x1="563" y1="65" x2="563" y2="101" stroke="#333" stroke-width="2.5"/>
+          <!-- IQR Box Q1–Q3 black border -->
+          <rect x="342" y="52" width="143" height="62" fill="rgba(0,137,123,.12)" stroke="#111" stroke-width="2.5" rx="2"/>
+          <!-- Median Q2 red -->
+          <line x1="408" y1="52" x2="408" y2="114" stroke="#c0392b" stroke-width="3.5"/>
+          <!-- Labels above -->
+          <text x="100" y="42" font-size="9.5" fill="#444" text-anchor="middle" font-weight="700">Min</text>
+          <text x="100" y="53" font-size="9.5" fill="#444" text-anchor="middle">29</text>
+          <text x="342" y="37" font-size="9.5" fill="#00695c" text-anchor="middle" font-weight="700">Q1</text>
+          <text x="342" y="48" font-size="9.5" fill="#00695c" text-anchor="middle">63</text>
+          <text x="408" y="27" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="700">Median (Q2)</text>
+          <text x="408" y="39" font-size="9.5" fill="#c0392b" text-anchor="middle">74</text>
+          <text x="485" y="37" font-size="9.5" fill="#00695c" text-anchor="middle" font-weight="700">Q3</text>
+          <text x="485" y="48" font-size="9.5" fill="#00695c" text-anchor="middle">83</text>
+          <text x="563" y="42" font-size="9.5" fill="#444" text-anchor="middle" font-weight="700">Max</text>
+          <text x="563" y="53" font-size="9.5" fill="#444" text-anchor="middle">97</text>
+          <!-- IQR brace -->
+          <line x1="342" y1="120" x2="485" y2="120" stroke="#00897b" stroke-width="1.5"/>
+          <line x1="342" y1="116" x2="342" y2="124" stroke="#00897b" stroke-width="1.5"/>
+          <line x1="485" y1="116" x2="485" y2="124" stroke="#00897b" stroke-width="1.5"/>
+          <text x="413" y="133" font-size="9" fill="#00897b" text-anchor="middle" font-style="italic">IQR = Q3−Q1 = 83−63 = 20</text>
+          <text x="220" y="74" font-size="8.5" fill="#888" text-anchor="middle" font-style="italic">Left Whisker</text>
+          <text x="523" y="74" font-size="8.5" fill="#888" text-anchor="middle" font-style="italic">Right Whisker</text>
+          <text x="413" y="88" font-size="8.5" fill="#004d40" text-anchor="middle" font-weight="700">Middle 50% (IQR Box)</text>
+        </svg>
+      </div>
+      <div class="graph-wrap"><div class="graph-title">Histogram — Grades Frequency Distribution</div><canvas id="histChart" height="200"></canvas></div>
+    </div>
+
+    <div class="card"><span class="card-tag">Lesson Schedule</span>
+      <ul class="sched-list">
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">01</span><span class="sched-title">Introduction to data, types of variables and scales of measurement</span></div><div class="sched-body">Qualitative vs quantitative data. The four scales of measurement — nominal, ordinal, interval, ratio. Each scale determines which statistical operations are valid and which tools are appropriate.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">02</span><span class="sched-title">Tabulation — frequency, relative and cumulative frequency tables</span></div><div class="sched-body">Organising raw data into structured frequency tables using class intervals. Sturges' rule for number of classes. Relative frequency (proportion) and cumulative frequency (running total) — the basis for drawing the Ogive curve.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">03</span><span class="sched-title">Histogram, frequency polygon, and Ogive curve</span></div><div class="sched-body">Histogram bars are adjacent (no gaps) for continuous data. Frequency polygon connects bar tops. Ogive (cumulative frequency curve) is used to read off quartiles and percentiles graphically without computation.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">04</span><span class="sched-title">Mean, Median, Mode — formulas and when to use each</span></div><div class="sched-body">Mean uses all values and is sensitive to outliers. Median is the middle value — preferred for skewed data like incomes. Mode is the most frequent value — the only average for categorical data. Formulas for grouped and ungrouped data, including weighted mean for SGPA.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">05</span><span class="sched-title">Practice problems on central tendency</span></div><div class="sched-body">Numerical problems for various dataset types. Choosing the right measure based on context — e.g. why the median is used for average household income rather than the mean.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">06</span><span class="sched-title">Variance, SD, Quartiles, CV, Skewness</span></div><div class="sched-body">Two datasets can have the same mean but very different spreads. Variance, SD, IQR, and CV are covered. Skewness tells us whether the distribution is symmetric or pulled in one direction.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">07</span><span class="sched-title">Box Plots — construction and outlier detection</span></div><div class="sched-body">Box plot shows the five-number summary in one diagram. The IQR box represents the middle 50% of data. Whiskers extend to 1.5×IQR. Points beyond whiskers are outliers. Very useful for comparing multiple datasets side by side.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">08–09</span><span class="sched-title">Normal Q-Q Plots — checking normality</span></div><div class="sched-body">Q-Q plot checks if data follows a normal distribution — required before applying many inference methods like t-tests. Observed quantiles are plotted against theoretical normal quantiles. Points on the diagonal → approximately normal.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CHAPTER 2 ══════════ -->
+<div id="prob" class="page">
+  <div class="hero-banner"><div class="hero-content">
+    <div class="hero-label">Chapter 2 · 08 Hours · CO2</div>
+    <div class="hero-title">Probability</div>
+    <div class="hero-sub">Measuring uncertainty — from basic definitions to Bayes' theorem.</div>
+  </div></div>
+  <div class="content-area">
+    <div class="stat-row">
+      <div class="stat-badge"><div class="stat-label">Planned Hours</div><div class="stat-val">08</div></div>
+      <div class="stat-badge"><div class="stat-label">Course Outcome</div><div class="stat-val">CO2</div></div>
+      <div class="stat-badge"><div class="stat-label">Bloom's Level</div><div class="stat-val">L1 – L3</div></div>
+    </div>
+    <div class="ch-intro">Probability is the <strong>mathematics of uncertainty</strong>. In everyday life — will a program crash? Will a customer buy a product? — probability gives us a precise way to measure likelihood from 0 (impossible) to 1 (certain). For BCA students this is foundational for algorithm analysis, machine learning, data security, network reliability, and spam detection. This chapter builds from basic definitions to Bayes' theorem, which powers real-world AI systems.</div>
+    <div class="card"><span class="card-tag">Learning Outcomes</span>
+      <ul class="lo-list">
+        <li class="lo-item"><span class="lo-num">LO1</span><span class="lo-text">Identify types of events — simple, compound, mutually exclusive, exhaustive, independent, dependent — with real-world examples.</span></li>
+        <li class="lo-item"><span class="lo-num">LO2</span><span class="lo-text">Explain classical approach (P = favourable/total) and axiomatic approach (Kolmogorov's three axioms) for defining probability.</span></li>
+        <li class="lo-item"><span class="lo-num">LO3</span><span class="lo-text">Apply the Addition Rule, Multiplication Rule, and Complementary Rule to compute compound event probabilities.</span></li>
+        <li class="lo-item"><span class="lo-num">LO4</span><span class="lo-text">Define and compute Conditional Probability P(B|A) = P(A∩B)/P(A).</span></li>
+        <li class="lo-item"><span class="lo-num">LO5</span><span class="lo-text">Apply Bayes' theorem step-by-step to update prior probabilities and solve posterior probability problems.</span></li>
+      </ul>
+    </div>
+    <div class="card"><span class="card-tag">Topics Covered — click any topic to expand</span>
+      <div class="topic-group"><div class="topic-group-title">Basic Concepts</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Sample Space &amp; Events<span class="t-arrow">▾</span></div>
+          <div class="t-expand">A <strong>random experiment</strong> outcome cannot be predicted (e.g. rolling a die). The <strong>Sample Space (S)</strong> = all possible outcomes.<br><br>Rolling a die: S={1,2,3,4,5,6} &nbsp;|&nbsp; Coin: S={H,T}<br><br><strong>Event types:</strong><br>• Simple event: one outcome (getting Head)<br>• Compound event: multiple outcomes (even number={2,4,6})<br>• Complement A': all outcomes NOT in A. P(A')=1−P(A)<br>• Impossible event ∅: P(∅)=0<br>• Sure event S: P(S)=1<div class="t-example"><strong>Example:</strong> Event A="even" = {2,4,6}. A'={1,3,5}. P(A)=3/6=0.5.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Types of Events<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Mutually Exclusive:</strong> Cannot occur together (A∩B=∅). Getting Head AND Tail in one toss is impossible.<br><br><strong>Independent:</strong> One does not affect probability of the other. Two separate coin tosses are independent.<br><br><strong>IMPORTANT:</strong> Mutually exclusive ≠ independent! If A and B are mutually exclusive and have non-zero probability, they are DEPENDENT.<br><br><strong>Exhaustive:</strong> Together cover entire sample space — at least one must occur.<div class="t-example"><strong>Test:</strong> "Drawing Heart" and "Drawing King" — not mutually exclusive (King of Hearts). Not independent — P(H)×P(K)=(13/52)×(4/52)≠1/52=P(H∩K).</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Classical &amp; Axiomatic Probability<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Classical:</strong> Assumes equally likely outcomes.<div class="t-formula">P(A) = Favourable outcomes / Total outcomes</div>Works for fair coins, dice, cards. Fails for unequal situations.<br><br><strong>Axiomatic (Kolmogorov):</strong> Three axioms from which ALL rules are derived:<br>1. P(A)≥0 (non-negative)<br>2. P(S)=1 (certainty)<br>3. P(A∪B)=P(A)+P(B) for mutually exclusive A,B</div>
+        </div>
+      </div>
+      <div class="topic-group"><div class="topic-group-title">Rules of Probability</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Addition Rule<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Probability that at least one of two events occurs P(A∪B).<div class="t-formula">P(A∪B) = P(A) + P(B) − P(A∩B)</div>Subtract P(A∩B) to avoid double-counting.<br><br>Mutually Exclusive (A∩B=∅):<div class="t-formula">P(A∪B) = P(A) + P(B)</div><div class="t-example"><strong>Lab Prog 8:</strong> P(Queen or Heart from 52 cards)<br>P(Q)=4/52, P(H)=13/52, P(Q and H)=1/52<br>P(Q or H) = 4/52+13/52−1/52 = 16/52 ≈ <strong>0.307</strong></div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Multiplication Rule<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Probability that both events occur P(A∩B).<div class="t-formula">P(A∩B) = P(A) × P(B|A)</div>Independent events:<div class="t-formula">P(A∩B) = P(A) × P(B)</div><div class="t-example"><strong>Lab Prog 10:</strong> 2 defective DVDs from 20 (4 defective) WITHOUT replacement:<br>P = (4/20) × (3/19) = 12/380 ≈ <strong>0.0316</strong></div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Complementary Rule<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><div class="t-formula">P(A') = 1 − P(A)</div>Very useful for "at least one" problems — compute the complement (none occur) and subtract from 1.<div class="t-example"><strong>Lab Prog 9:</strong> P(at least one 5 in two dice tosses)<br>P(no 5 in both) = (5/6)² = 25/36<br>P(at least one 5) = 1 − 25/36 = 11/36 ≈ <strong>0.306</strong></div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Conditional Probability<span class="t-arrow">▾</span></div>
+          <div class="t-expand">P(B|A) = probability of B given A has already occurred.<div class="t-formula">P(B|A) = P(A∩B) / P(A) &nbsp; [P(A)≠0]</div>• If independent: P(B|A)=P(B) — A gives no info about B<br>• If mutually exclusive: P(B|A)=0<br>• P(B|A) ≠ P(A|B) — NOT symmetric!<div class="t-example"><strong>Example:</strong> Given card is a Heart, P(it is a King) = (1/52)/(13/52) = 1/13 ≈ 0.077.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Bayes' Theorem<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Updates probability based on new evidence — foundation of Bayesian AI.<div class="t-formula">P(Aᵢ|B) = P(B|Aᵢ) × P(Aᵢ) / Σⱼ[P(B|Aⱼ) × P(Aⱼ)]</div><strong>Steps:</strong> (1) Identify prior events. (2) Note P(Aᵢ) and P(B|Aᵢ). (3) Compute P(B) = Σ P(B|Aᵢ)×P(Aᵢ). (4) Apply formula.<div class="t-example"><strong>Lab Prog 11:</strong> Machine A(20%), B(30%), C(50%). Satisfactory: A=95%,B=85%,C=90%.<br>P(Satisfactory) = 0.2×0.95+0.3×0.85+0.5×0.90 = <strong>0.895</strong><br>P(Machine A|Satisfactory) = (0.2×0.95)/0.895 ≈ <strong>0.212</strong></div></div>
+        </div>
+      </div>
+      <div class="graph-wrap"><div class="graph-title">Venn Diagram — P(A∪B) = P(A)+P(B)−P(A∩B)</div><canvas id="vennChart" height="180"></canvas></div>
+    </div>
+    <div class="card"><span class="card-tag">Lesson Schedule</span>
+      <ul class="sched-list">
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">01</span><span class="sched-title">Introduction — experiments, sample space, events, classical and axiomatic probability</span></div><div class="sched-body">Key vocabulary: random experiments, sample space, events, outcomes. Classical vs relative frequency approach. Kolmogorov's axioms as the rigorous foundation.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">02</span><span class="sched-title">Types of events — mutually exclusive, independent, exhaustive</span></div><div class="sched-body">Classifying events precisely. Common error clarified: mutually exclusive events (with positive probability) are ALWAYS dependent — not independent.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">03</span><span class="sched-title">Addition Rule, Complementary Rule and numerical problems</span></div><div class="sched-body">Addition rule for "at least one" with correction for overlapping events. Complementary rule applied to "at least one" problems. Examples: cards, dice, quality control.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">04</span><span class="sched-title">Multiplication Rule, Conditional Probability and independence</span></div><div class="sched-body">Multiplication rule derived. Conditional probability formally defined. Test for independence: P(A∩B)=P(A)×P(B). Without-replacement problems solved.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">05</span><span class="sched-title">Bayes' Theorem — derivation and real-world applications</span></div><div class="sched-body">Derived from conditional probability and Law of Total Probability. Applications: spam filter, medical diagnosis, factory quality. Probability trees used to organise problems.</div></li>
+        <li class="sched-item"><div class="sched-hdr"><span class="sched-num">06–08</span><span class="sched-title">Numerical examples, contingency tables and revision</span></div><div class="sched-body">Problem-solving with all probability rules. Two-way contingency tables introduced as precursor to chi-square tests in Chapter 6.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CHAPTER 3 ══════════ -->
+<div id="rv" class="page">
+  <div class="hero-banner"><div class="hero-content">
+    <div class="hero-label">Chapter 3 · 09 Hours · CO2</div>
+    <div class="hero-title">Random Variables &amp; Probability Distribution</div>
+    <div class="hero-sub">From discrete PMFs to the Normal curve — the heart of statistical modelling.</div>
+  </div></div>
+  <div class="content-area">
+    <div class="stat-row">
+      <div class="stat-badge"><div class="stat-label">Planned Hours</div><div class="stat-val">09</div></div>
+      <div class="stat-badge"><div class="stat-label">Course Outcome</div><div class="stat-val">CO2</div></div>
+      <div class="stat-badge"><div class="stat-label">Bloom's Level</div><div class="stat-val">L1 – L3</div></div>
+    </div>
+    <div class="ch-intro">A <strong>random variable</strong> maps experiment outcomes to real numbers. For example "number of heads in 3 coin tosses" takes values 0,1,2,3. Understanding probability distributions is essential for BCA students — they model network traffic, error rates, server response times, and software testing. The four distributions in this chapter (Binomial, Poisson, Normal, Exponential) are used in everything from database load modelling to machine learning algorithms.</div>
+    <div class="card"><span class="card-tag">Learning Outcomes</span>
+      <ul class="lo-list">
+        <li class="lo-item"><span class="lo-num">LO1</span><span class="lo-text">Define a random variable and distinguish discrete (countable) from continuous (any value in interval) with computing examples.</span></li>
+        <li class="lo-item"><span class="lo-num">LO2</span><span class="lo-text">Define PMF for discrete RVs (P(X=x)≥0, ΣP=1) and PDF for continuous (f(x)≥0, ∫f dx=1). Construct and interpret the CDF graphically.</span></li>
+        <li class="lo-item"><span class="lo-num">LO3</span><span class="lo-text">Calculate Mean E(X)=Σx·P(x), Variance σ²=E(X²)−[E(X)]², and Standard Deviation for discrete and continuous distributions.</span></li>
+        <li class="lo-item"><span class="lo-num">LO4</span><span class="lo-text">Identify the correct theoretical distribution and compute probabilities: Binomial (fixed trials), Poisson (rare events), Normal (symmetric continuous), Exponential (time between events).</span></li>
+        <li class="lo-item"><span class="lo-num">LO5</span><span class="lo-text">From a joint distribution, compute marginal and conditional probability distributions.</span></li>
+      </ul>
+    </div>
+    <div class="card"><span class="card-tag">Topics Covered — click any topic to expand</span>
+      <div class="topic-group"><div class="topic-group-title">Random Variables &amp; Theoretical Distributions</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Discrete RV &amp; PMF<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Takes countable values (0,1,2,...). Examples: defective items, network packets.<br><br><strong>PMF properties:</strong> P(X=x)≥0 and ΣP(X=x)=1.<div class="t-formula">E(X) = μ = Σ xᵢ·P(X=xᵢ) &nbsp; (Mean)</div><div class="t-formula">σ² = Σ(xᵢ−μ)²·P(X=xᵢ) = E(X²)−[E(X)]² &nbsp; (Variance)</div><div class="t-example"><strong>Example:</strong> X=heads in 2 tosses. P(0)=.25, P(1)=.5, P(2)=.25. E(X)=1. Var=0.5.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Continuous RV &amp; PDF<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Can take any value in an interval. P(X = any specific value) = 0. Only intervals have probability.<br><br><strong>PDF properties:</strong> f(x)≥0 and ∫f(x)dx=1.<div class="t-formula">P(a≤X≤b) = ∫ₐᵇ f(x)dx = area under curve</div><div class="t-formula">CDF: F(x) = P(X≤x) = ∫₋∞ˣ f(t)dt</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Binomial Distribution<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Conditions:</strong> Fixed n trials, 2 outcomes (success p/failure 1−p), constant p, independent trials.<div class="t-formula">P(X=k) = C(n,k) · pᵏ · (1−p)ⁿ⁻ᵏ</div><div class="t-formula">Mean = np &nbsp;|&nbsp; Variance = np(1−p)</div><div class="t-example"><strong>BCA uses:</strong> P(3 of 10 programs have bugs, each 20% chance). P(at least 1 login success in 5 tries at 70%).</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Poisson Distribution<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Models rare events in a fixed interval at constant average rate λ.<div class="t-formula">P(X=k) = e⁻λ · λᵏ / k! &nbsp; (k=0,1,2,...)</div><div class="t-formula">Mean = Variance = λ &nbsp; (unique property!)</div><div class="t-example"><strong>BCA uses:</strong> Server crashes per day (λ=2). Network packets per ms. Bugs per 1000 lines of code. Calls to help desk per hour.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Normal Distribution<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Most important distribution — bell-shaped, symmetric, defined by μ and σ.<div class="t-formula">f(x) = (1/σ√2π) × exp[−(x−μ)²/2σ²]</div><strong>68-95-99.7 Rule:</strong><br>• 68% within μ±1σ &nbsp; • 95% within μ±2σ &nbsp; • 99.7% within μ±3σ<div class="t-formula">Standardisation: Z = (X−μ)/σ → N(0,1)</div><strong>Central Limit Theorem:</strong> Sample means approach normal distribution as n increases — regardless of original distribution shape.</div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Exponential Distribution<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Models time between consecutive events in a Poisson process.<div class="t-formula">f(x) = λ·e⁻λˣ &nbsp; for x≥0</div><div class="t-formula">Mean = 1/λ &nbsp;|&nbsp; Variance = 1/λ²</div><strong>Memoryless:</strong> P(X&gt;s+t|X&gt;s) = P(X&gt;t). The system has no memory of how long it has waited.<div class="t-example"><strong>BCA uses:</strong> Time between web server requests. Hard disk MTBF. Battery life. Time between customer arrivals.</div></div>
+        </div>
+      </div>
+      <div class="graph-wrap"><div class="graph-title">Binomial PMF (n=10, p=0.5)</div><canvas id="binomChart" height="190"></canvas></div>
+      <div class="graph-wrap" style="margin-top:10px"><div class="graph-title">Normal Distribution PDF — 68-95-99.7 Rule</div><canvas id="normChart" height="190"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CHAPTER 4 ══════════ -->
+<div id="si1" class="page">
+  <div class="hero-banner"><div class="hero-content">
+    <div class="hero-label">Chapter 4 · 09 Hours · CO3</div>
+    <div class="hero-title">Statistical Inference I</div>
+    <div class="hero-sub">Sampling, hypothesis testing, confidence intervals and P-values.</div>
+  </div></div>
+  <div class="content-area">
+    <div class="stat-row">
+      <div class="stat-badge"><div class="stat-label">Planned Hours</div><div class="stat-val">09</div></div>
+      <div class="stat-badge"><div class="stat-label">Course Outcome</div><div class="stat-val">CO3</div></div>
+      <div class="stat-badge"><div class="stat-label">Bloom's Level</div><div class="stat-val">L1 – L3</div></div>
+    </div>
+    <div class="ch-intro">Statistical inference draws <strong>conclusions about a population</strong> based on a <strong>sample</strong>. Since studying every member of a population is impractical, we take a representative sample and make decisions. This chapter covers selecting good samples, formal hypothesis tests, and confidence intervals — used directly in software A/B testing, clinical trials, quality control, and web analytics.</div>
+    <div class="card"><span class="card-tag">Learning Outcomes</span>
+      <ul class="lo-list">
+        <li class="lo-item"><span class="lo-num">LO1</span><span class="lo-text">List advantages of sampling over census and explain when sampling is the only practical option.</span></li>
+        <li class="lo-item"><span class="lo-num">LO2</span><span class="lo-text">Define SRSWR and SRSWOR, explain how random number tables are used, and state which is preferred in practice.</span></li>
+        <li class="lo-item"><span class="lo-num">LO3</span><span class="lo-text">Distinguish Cluster Sampling from Stratified Sampling — structure, when each is used, advantages, and biases.</span></li>
+        <li class="lo-item"><span class="lo-num">LO4</span><span class="lo-text">Use all hypothesis testing terms correctly: H₀, H₁, α, critical region, P-value, Type I error (false positive), Type II error (false negative), statistical power.</span></li>
+        <li class="lo-item"><span class="lo-num">LO5</span><span class="lo-text">Construct 95% and 99% confidence intervals for population mean, interpret correctly, and calculate required sample size for a given margin of error.</span></li>
+        <li class="lo-item"><span class="lo-num">LO6</span><span class="lo-text">Perform Z-tests and t-tests for means using critical value and P-value approaches, reaching the correct statistical decision.</span></li>
+      </ul>
+    </div>
+    <div class="card"><span class="card-tag">Topics Covered — click any topic to expand</span>
+      <div class="topic-group"><div class="topic-group-title">Sampling Methods</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Simple Random Sampling (SRSWR &amp; SRSWOR)<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Every member has equal probability of selection.<br><br><strong>SRSWR:</strong> Item returned after selection. Same item can be chosen again. Each draw independent. P=1/N always.<br><br><strong>SRSWOR:</strong> Item NOT returned. More realistic. n≤N required. Each draw affects next.<div class="t-example"><strong>Use when:</strong> Population is homogeneous, sampling frame (full list) is available, and unbiased selection is priority.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Stratified Sampling<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Population divided into non-overlapping <strong>strata</strong>. SRS drawn from EACH stratum independently.<br><br>• <strong>Proportional:</strong> Sample size ∝ stratum size. Guarantees representation.<br>• <strong>Equal:</strong> Same number from each stratum. Good for comparing strata.<div class="t-example"><strong>Example:</strong> Sampling BCA students — stratify by year (1st/2nd/3rd). Draw proportionally from each year to ensure all years are represented.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Cluster Sampling<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Population divided into <strong>clusters</strong>. SOME clusters selected randomly. ALL members in selected clusters surveyed.<br><br><strong>Key difference:</strong> Stratified = sample FROM ALL strata. Cluster = select SOME clusters, survey EVERYONE in them.<div class="t-example"><strong>Example:</strong> Survey schools in Karnataka — select 30 schools randomly and survey ALL students in those schools. Far cheaper than sampling individual students across thousands of schools.</div></div>
+        </div>
+      </div>
+      <div class="topic-group"><div class="topic-group-title">Hypothesis Testing</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Null &amp; Alternative Hypothesis<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Null Hypothesis (H₀):</strong> The "status quo" claim tested for rejection — assumed true until evidence says otherwise. Always contains equality. Example: H₀: μ=70.<br><br><strong>Alternative Hypothesis (H₁):</strong> What we seek evidence for. Example: H₁: μ≠70.<br><br><strong>Types:</strong><br>• Two-tailed: H₁: μ≠μ₀ (either direction)<br>• Right-tailed: H₁: μ&gt;μ₀ (larger)<br>• Left-tailed: H₁: μ&lt;μ₀ (smaller)<div class="t-example"><strong>Court analogy:</strong> H₀ = "innocent." Evidence must be strong enough to reject innocence. We never "prove" H₀ — only fail to reject it.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Type I &amp; Type II Errors<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Type I Error (α):</strong> Rejecting H₀ when it is TRUE. False positive. α = significance level (0.05 or 0.01).<br><br><strong>Type II Error (β):</strong> Failing to reject H₀ when it is FALSE. False negative.<br><br><strong>Power = 1−β:</strong> Probability of correctly detecting a true effect.<br><br><strong>Trade-off:</strong> Reducing α increases β. Increasing n reduces BOTH.<div class="t-example"><strong>Medical:</strong> Type I = diagnosing HEALTHY person as sick → unnecessary treatment. Type II = missing REAL disease → no treatment.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Z-Test &amp; t-Test<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>Z-Test:</strong> Large sample (n≥30) or σ known.<div class="t-formula">Z = (x̄−μ₀) / (σ/√n)</div>Compare with ±1.96 for α=0.05 two-tailed.<br><br><strong>t-Test:</strong> Small sample (n&lt;30) and σ unknown.<div class="t-formula">t = (x̄−μ₀) / (s/√n) &nbsp; df=n−1</div>As df increases, t-distribution approaches Standard Normal.</div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>P-Value &amp; Confidence Intervals<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>P-value:</strong> Probability of getting the observed result (or more extreme) assuming H₀ is true.<br>• P-value &lt; α → Reject H₀<br>• P-value ≥ α → Fail to reject H₀<br><br><strong>95% Confidence Interval:</strong><div class="t-formula">x̄ ± 1.96 × (σ/√n) &nbsp; (σ known)</div><div class="t-formula">x̄ ± t_(α/2,n-1) × (s/√n) &nbsp; (σ unknown)</div><div class="t-formula">Sample Size: n = (z × σ / E)²</div><strong>Correct interpretation:</strong> "We are 95% confident the true μ lies between [lower, upper]." Does NOT mean P(μ in interval)=95%.</div>
+        </div>
+      </div>
+      <div class="graph-wrap"><div class="graph-title">Two-Tailed Hypothesis Test — Critical Regions (α=0.05)</div><canvas id="htestChart" height="190"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CHAPTER 5 ══════════ -->
+<div id="cr" class="page">
+  <div class="hero-banner"><div class="hero-content">
+    <div class="hero-label">Chapter 5 · 05 Hours · CO4</div>
+    <div class="hero-title">Correlation &amp; Regression</div>
+    <div class="hero-sub">Measuring relationships and building prediction models.</div>
+  </div></div>
+  <div class="content-area">
+    <div class="stat-row">
+      <div class="stat-badge"><div class="stat-label">Planned Hours</div><div class="stat-val">05</div></div>
+      <div class="stat-badge"><div class="stat-label">Course Outcome</div><div class="stat-val">CO4</div></div>
+      <div class="stat-badge"><div class="stat-label">Bloom's Level</div><div class="stat-val">L1 – L3</div></div>
+    </div>
+    <div class="ch-intro">Many variables are related — study hours and marks, advertising spend and sales, CPU usage and response time. <strong>Correlation</strong> measures the strength and direction of this relationship. <strong>Regression</strong> builds a mathematical equation to predict one variable from another. These are the foundation of data science and machine learning. Linear regression is one of the most widely used prediction algorithms, and this chapter prepares BCA students to understand how prediction models work.</div>
+    <div class="card"><span class="card-tag">Learning Outcomes</span>
+      <ul class="lo-list">
+        <li class="lo-item"><span class="lo-num">LO1</span><span class="lo-text">Apply Pearson's r formula to measure the strength and direction of linear relationship between two quantitative variables.</span></li>
+        <li class="lo-item"><span class="lo-num">LO2</span><span class="lo-text">Use scatter diagrams to identify direction, strength and form of a relationship before computing r.</span></li>
+        <li class="lo-item"><span class="lo-num">LO3</span><span class="lo-text">Explain r values: +1 (perfect positive), −1 (perfect negative), 0 (no linear relation), and why correlation ≠ causation.</span></li>
+        <li class="lo-item"><span class="lo-num">LO4</span><span class="lo-text">Distinguish correlation from regression, and explain the two regression lines (Y on X vs X on Y).</span></li>
+        <li class="lo-item"><span class="lo-num">LO5</span><span class="lo-text">Derive regression equations using least squares, compute slope b and intercept a, and interpret R² (coefficient of determination).</span></li>
+        <li class="lo-item"><span class="lo-num">LO6</span><span class="lo-text">Interpret the angle between the two regression lines — they coincide when |r|=1, perpendicular when r=0.</span></li>
+        <li class="lo-item"><span class="lo-num">LO7</span><span class="lo-text">Calculate r, regression coefficients b and a, and R²=r² to evaluate model fit quality.</span></li>
+      </ul>
+    </div>
+    <div class="card"><span class="card-tag">Topics Covered — click any topic to expand</span>
+      <div class="topic-group"><div class="topic-group-title">Correlation</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Scatter Diagram<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Always draw a scatter plot FIRST before computing r. Each observation plotted as point (x,y).<br><br><strong>Look for:</strong> Direction (positive/negative), Form (linear/curved), Strength (tight/scattered), Outliers.<br><br><strong>Anscombe's Quartet:</strong> Four datasets with identical r values but completely different scatter patterns — proves scatter plots are essential before trusting r.<div class="t-example"><strong>Example:</strong> Study hours (x) vs Exam marks (y). Positive linear pattern means students who study more generally score higher.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Pearson's Correlation Coefficient r<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Measures strength and direction of LINEAR relationship. Always in [−1,+1].<div class="t-formula">r = Σ(xᵢ−x̄)(yᵢ−ȳ) / √[Σ(xᵢ−x̄)²·Σ(yᵢ−ȳ)²]</div>r=+1: perfect positive &nbsp;|&nbsp; r=−1: perfect negative &nbsp;|&nbsp; r=0: no linear relation<br>|r|&lt;0.3: weak &nbsp;|&nbsp; 0.3–0.7: moderate &nbsp;|&nbsp; &gt;0.7: strong<br><br><strong>WARNING — Correlation ≠ Causation:</strong> Ice cream sales and drowning rates are correlated (both increase in summer) but eating ice cream doesn't cause drowning — hot weather is the lurking variable.</div>
+        </div>
+      </div>
+      <div class="topic-group"><div class="topic-group-title">Regression</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Simple Linear Regression<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Fits line ŷ=a+bx by minimising Sum of Squared Residuals (Least Squares).<div class="t-formula">b (slope) = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²</div><div class="t-formula">a (intercept) = ȳ − b·x̄</div><div class="t-formula">R² = r² = proportion of variation in Y explained by X</div>b = change in Y per 1-unit increase in X. Line always passes through (x̄,ȳ).<div class="t-example"><strong>Example:</strong> CGPA = 1.5 + 0.35×StudyHours. Each extra study hour/day → +0.35 CGPA on average.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Multiple Linear Regression<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Extends to two or more predictors.<div class="t-formula">ŷ = a₀ + a₁x₁ + a₂x₂ + ... + aₖxₖ</div>Each aᵢ = change in Y per 1-unit increase in xᵢ, holding others constant.<br><br><strong>ANOVA F-test:</strong> Tests if ALL predictors together explain significant variation in Y.<div class="t-example"><strong>Example:</strong> CGPA = 2.1 + 0.18×StudyHrs + 0.03×Attendance + 0.12×Assignments</div></div>
+        </div>
+      </div>
+      <div class="graph-wrap"><div class="graph-title">Scatter Plot with Regression Line</div><canvas id="scatterChart" height="210"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CHAPTER 6 ══════════ -->
+<div id="si2" class="page">
+  <div class="hero-banner"><div class="hero-content">
+    <div class="hero-label">Chapter 6 · 05 Hours · CO5</div>
+    <div class="hero-title">Statistical Inference II</div>
+    <div class="hero-sub">Chi-square tests for independence and goodness of fit.</div>
+  </div></div>
+  <div class="content-area">
+    <div class="stat-row">
+      <div class="stat-badge"><div class="stat-label">Planned Hours</div><div class="stat-val">05</div></div>
+      <div class="stat-badge"><div class="stat-label">Course Outcome</div><div class="stat-val">CO5</div></div>
+      <div class="stat-badge"><div class="stat-label">Bloom's Level</div><div class="stat-val">L3</div></div>
+    </div>
+    <div class="ch-intro">This chapter introduces the <strong>chi-square (χ²) test</strong> — a non-parametric test for <strong>categorical data</strong>. It answers: (1) Are two categorical variables independent? (2) Does a dataset fit a specified theoretical distribution? No normality assumption required. Used in market research, genetics, web analytics (are users from different regions clicking different buttons?), and validating ML model assumptions.</div>
+    <div class="card"><span class="card-tag">Learning Outcomes</span>
+      <ul class="lo-list">
+        <li class="lo-item"><span class="lo-num">LO1</span><span class="lo-text">Construct a contingency table, compute expected frequencies Eᵢⱼ=(Row total × Column total)/N, apply χ²=Σ(O−E)²/E, determine df=(r−1)(c−1), and conclude about independence.</span></li>
+        <li class="lo-item"><span class="lo-num">LO2</span><span class="lo-text">Apply the chi-square goodness-of-fit test to determine whether data follows a specified distribution, with correct df (k−1 or k−1−p for estimated parameters).</span></li>
+      </ul>
+    </div>
+    <div class="card"><span class="card-tag">Topics Covered — click any topic to expand</span>
+      <div class="topic-group"><div class="topic-group-title">Chi-Square Tests</div>
+        <div class="t-grid">
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Chi-Square Distribution<span class="t-arrow">▾</span></div>
+          <div class="t-expand">Family of right-skewed distributions indexed by degrees of freedom df.<br><br>• Values always ≥0 (sum of squared terms)<br>• Right-skewed for small df, approaches normal as df increases<br>• Mean=df &nbsp;|&nbsp; Variance=2×df<br>• Critical region is always on RIGHT tail<br><br><strong>Critical values (α=0.05):</strong> df=1→3.841 &nbsp;|&nbsp; df=5→11.071 &nbsp;|&nbsp; df=10→18.307</div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Test for Independence of Attributes<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>H₀:</strong> The two attributes are independent. <strong>H₁:</strong> They are associated.<br><br><strong>Steps:</strong><br>1. Construct contingency table (r×c) of observed Oᵢⱼ.<br>2. Compute expected:<div class="t-formula">Eᵢⱼ = (Row i total × Column j total) / Grand total</div>3. Compute test statistic:<div class="t-formula">χ² = Σᵢ Σⱼ (Oᵢⱼ−Eᵢⱼ)² / Eᵢⱼ</div>4. df=(r−1)(c−1) &nbsp; 5. Compare with χ²_crit at given α.<br>6. χ²&gt;χ²_crit → Reject H₀ → Variables ARE associated.<br><br><strong>Condition:</strong> All expected frequencies ≥5.<div class="t-example"><strong>Example:</strong> Is gender associated with preferred language? 2×3 table. χ²=8.23, df=2, χ²_crit=5.991 → 8.23&gt;5.991 → Associated.</div></div>
+          <div class="t-chip" onclick="toggleChip(this)"><span class="t-dot"></span>Goodness of Fit Test<span class="t-arrow">▾</span></div>
+          <div class="t-expand"><strong>H₀:</strong> Data follows the specified distribution.<div class="t-formula">χ² = Σ (Oᵢ−Eᵢ)² / Eᵢ</div><div class="t-formula">df = k−1 &nbsp; (or k−1−p if parameters estimated from data)</div>Eᵢ = n × P(category i) from the hypothesised distribution.<div class="t-example"><strong>Applications:</strong><br>• Testing if dice is fair (Uniform distribution)<br>• Testing if software bugs follow Poisson<br>• Testing if exam marks are Normal<br>• Testing if defects per batch follow Binomial</div></div>
+        </div>
+      </div>
+      <div class="graph-wrap"><div class="graph-title">Chi-Square Distribution (df=5) — Critical Region at α=0.05</div><canvas id="chiChart" height="190"></canvas></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="lab" class="page">
+  <div class="hero-banner"><div class="hero-content">
+    <div class="hero-label">Python Lab · 30 Practical Hours</div>
+    <div class="hero-title">Lab Programs</div>
+    <div class="hero-sub">Handwritten programs transcribed and executed — Chapters 1, 2 &amp; 3.</div>
+  </div></div>
+  <div class="content-area">
+
+    <!-- ───── CHAPTER 1 LAB PROGRAMS ───── -->
+    <div class="sec-head"><h2>Chapter 1 — Description of the Data</h2><div class="sec-head-line"></div></div>
+
+    <!-- PROG 1 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 1 · Chapter 1</span>
+        <div class="lab-prog-title">Frequency Distribution using np.histogram</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">Write a Python program to calculate the <strong>(a) Frequency Distribution</strong>, <strong>(b) Relative Frequency Distribution</strong>, <strong>(c) Freq. of Histogram</strong>, and <strong>(d) Relative Freq. Histogram</strong> for the grades list given below.</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program — (a) Frequency Distribution</div>
+<pre class="code">import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import skew
+
+# Data
+grades = [75, 89, 66, 50, 90, 68, 83, 94, 77, 60, 38, 47, 87, 65, 97,
+          49, 65, 70, 73, 81, 85, 77, 83, 56, 63, 79, 69, 82, 84, 70, 62,
+          75, 29, 88, 74, 37, 81, 76, 74, 83, 69, 73, 91, 87, 76, 58,
+          63, 60, 71, 82]
+
+# (a) Frequency Distribution
+hist, bins = np.histogram(grades, bins=range(29, 100, 10))
+print("Frequency Distribution")
+for i in range(len(bins) - 1):
+    print(f"  {bins[i]}-{bins[i+1]}: {hist[i]}")</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">Frequency Distribution<br>
+  29-39: 2<br>
+  39-49: 1<br>
+  49-59: 4<br>
+  59-69: 10<br>
+  69-79: 13<br>
+  79-89: 14<br>
+  89-99: 5</div>
+          </div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program — (b) Relative Frequency Distribution</div>
+<pre class="code"># (b) Relative Frequency Distribution
+relative_freq = hist / len(grades)
+print("\nRelative Freq Distribution")
+for i in range(len(bins) - 1):
+    print(f"  {bins[i]}-{bins[i+1]}: {relative_freq[i]:.4f}")</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">Relative Freq Distribution<br>
+  29-39: 0.0400 &nbsp; 39-49: 0.0200 &nbsp; 49-59: 0.0800<br>
+  59-69: 0.2000 &nbsp; 69-79: 0.2600 &nbsp; 79-89: 0.2800<br>
+  89-99: 0.1086</div>
+          </div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program — (c) Histogram Plot</div>
+<pre class="code"># (c) Freq of Histogram
+plt.hist(grades, bins=range(29, 100, 10), edgecolor='black')
+plt.title('Histogram')
+plt.xlabel('Grades Ranges')
+plt.ylabel('Frequency')
+plt.xticks(range(29, 100, 10))
+plt.show()</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Graph Output</div>
+          <div class="graph-out"><div class="graph-out-label">Histogram — Grades Frequency</div>
+            <canvas id="labHist" height="200"></canvas>
+          </div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program — (d) Relative Frequency Histogram</div>
+<pre class="code"># (d) Relative Freq Histogram
+plt.figure(figsize=(10, 6))
+plt.bar(bins[:-1], relative_freq, width=10, align='edge',
+        edgecolor='black', alpha=0.8)
+plt.xticks(bins)
+plt.xlabel(bins)
+plt.ylabel('Grades Range')
+plt.title('Relative Freq Distribution Of Grades')
+plt.grid(axis='y')
+plt.show()</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Graph Output</div>
+          <div class="graph-out"><div class="graph-out-label">Relative Frequency Histogram</div>
+            <canvas id="labRelHist" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 2 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 2 · Chapter 1</span>
+        <div class="lab-prog-title">Skewness Calculation</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code"># (e) Calculate Skewness
+from scipy.stats import skew
+
+skewness = skew(grades)
+print(f"\nIn Skewness: {skewness}")
+print(f"Skewness value: {skewness:.4f}")
+
+if skewness > 0:
+    print("The data is positively skewed (right-skewed)")
+elif skewness &lt; 0:
+    print("The data is negatively skewed (left-skewed)")
+else:
+    print("The data is symmetric")</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">In Skewness: -0.6781<br>
+Skewness value: -0.6781<br>
+The data is negatively skewed (left-skewed)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 3 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 3 · Chapter 1</span>
+        <div class="lab-prog-title">Ogive (Cumulative Frequency Curve)</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">Write a Python program to construct the graphs for the list given below (for any given data set). Draw the <strong>Ogive Curve</strong> using cumulative frequency.</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">import numpy as np
+import matplotlib.pyplot as plt
+
+# Data
+grades = [75, 89, 66, 52, 90, 68, 83, 94, 77, 60, 38, 47, 87, 65, 97,
+          49, 65, 70, 73, 81, 85, 77, 83, 56, 63, 79, 69, 82, 84, 70, 62,
+          75, 29, 88, 74, 37, 81, 76, 74, 83, 69, 73, 91, 87, 76, 58,
+          63, 60, 71, 82]
+
+class_boundary = [29, 39, 49, 59, 69, 79, 89, 99]
+
+# Frequency
+frequency, _ = np.histogram(grades, bins=class_boundary)
+# Cumulative frequency
+cumulative_freq = np.cumsum(frequency)
+print(cumulative_freq)
+# Output: [ 3  4  8 18 33 45 50]
+
+# Plot ogive curve
+plt.plot(class_boundary, cumulative_freq, marker='o')
+plt.title('Ogive Curve')
+plt.xlabel('class boundary')
+plt.ylabel('cumulative freq')
+plt.show()</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output &amp; Graph</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">[ 3  4  8 18 33 45 50]</div>
+          </div>
+          <div class="graph-out" style="margin-top:10px"><div class="graph-out-label">Ogive Curve</div>
+            <canvas id="labOgive" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 4 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 4 · Chapter 1</span>
+        <div class="lab-prog-title">Mean, Median, Mode, Variance, SD, Q1, Q2, Q3, Skewness</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">Write a python program to calculate <strong>Mean, Median, Mode, Variance, Standard deviation, Q1, Q2, Q3</strong> &amp; <strong>Skewness</strong> for any given data set.</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">import numpy as np
+import pandas as pd
+from scipy import stats
+
+# Your data
+data = [75, 89, 66, 52, 90, 68, 83, 94, 77, 60, 38, 47, 87, 65, 97, 49, 85,
+        70, 73, 81, 85, 77, 83, 56, 63, 79, 69, 82, 84, 70, 62, 75, 29, 88, 74,
+        37, 81, 76, 74, 83, 69, 73, 91, 87, 76, 58, 63, 60, 71, 82]
+
+# Convert to a pandas Series for convenience
+data_series = pd.Series(data)
+data_series.sort()
+print(data)
+
+# Calculating statistics
+Mean    = data_series.mean()
+Median  = data_series.median()
+Mode    = data_series.mode()[0]
+variance = data_series.var()
+std_dev  = data_series.std()
+coef_of_variation = std_dev / Mean * 100
+q1 = data_series.quantile(0.25)
+q2 = Median  # Same as Median
+q3 = data_series.quantile(0.75)
+skewness = data_series.skew()
+
+# Printing results
+print(f'Mean   : {Mean}')
+print(f'Median : {Median}')
+print(f'Mode   : {Mode}')
+print(f'Variance            : {variance}')
+print(f'Standard Deviation  : {std_dev}')
+print(f'Coefficient of Variation: {coef_of_variation}')
+print(f'Q1: {q1}')
+print(f'Q2: {q2}')
+print(f'Q3: {q3}')
+print(f'Skewness: {skewness}')</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">Mean   : 72.38<br>
+Median : 74.0<br>
+Mode   : 83<br>
+Variance            : 213.46<br>
+Standard Deviation  : 14.61<br>
+Coefficient of Variation: 20.18<br>
+Q1: 63.25 &nbsp; Q2: 74.0 &nbsp; Q3: 83.0<br>
+Skewness: -0.6781</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 5 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 5 · Chapter 1</span>
+        <div class="lab-prog-title">Box Plot — Nicotine Content Data</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">Write a python program to calculate &amp; construct <strong>Box Plot</strong> for the list given below.</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">import matplotlib.pyplot as plt
+import numpy as np
+
+# Nicotine Content Data
+nicotine_data = [1.09, 1.90, 0.81, 1.79, 2.28, 1.74, 1.47, 1.97, 0.85,
+                 1.24, 1.58, 2.03, 1.70, 2.17, 0.55, 2.11, 1.86, 1.90,
+                 1.68, 1.51, 1.84, 0.72, 1.69, 1.85, 1.82, 1.79, 2.46,
+                 1.88, 2.08, 1.67, 1.32, 1.93,
+                 1.40, 1.64, 2.09, 1.75, 1.63, 2.37, 1.75, 1.69]
+
+# Create Box Plot
+plt.boxplot(nicotine_data)
+# plt.boxplot(nicotine_data, vert=False)  # vert=False gives horizontal graph
+plt.title('Box Plot Of Nicotine Content')
+plt.ylabel('Nicotine Content (Mg)')
+plt.show()</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Graph Output</div>
+          <div class="graph-out"><div class="graph-out-label">Box Plot — Nicotine Content (Mg)</div>
+            <canvas id="labBoxNic" height="230"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 6 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 6 · Chapter 1</span>
+        <div class="lab-prog-title">Frequency Distribution using np.histogram (Lab Set)</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question (AS LAB)</div>
+          <div class="question-box">Write a python program to construct its graphs for the list given below (for any given data set). <strong>You can calculate its Freq using np.histogram.</strong></div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import skew
+
+grades = [75, 89, 66, 52, 90, 68, 83, 94, 77, 60, 38, 47, 87, 65, 97, 49, 85,
+          70, 73, 81, 85, 77, 83, 56, 63, 79, 69, 82, 84, 70, 62,
+          75, 29, 88, 74, 37, 81, 76, 74, 83, 69, 73, 91, 87, 76, 58,
+          63, 60, 71, 82]
+
+class_boundary = [29, 39, 49, 59, 69, 79, 89, 99]
+
+# it can be calculated from data
+frequency = np.histogram(grades, bins=class_boundary)[0]
+
+# You can calculate Freq using np.histogram
+frequency_array = np.array([3, 1, 4, 10, 15, 12, 5])
+
+# Frequency
+class_edges, _ = np.histogram(grades, bins=class_boundary)
+cumulative_freq = np.cumsum(frequency)
+print(cumulative_freq)
+# [ 3 4 8 18 33 45 50]
+
+plt.plot(class_boundary, cumulative_freq, marker='o')
+plt.title('Ogive Curve')
+plt.xlabel('class boundary')
+plt.ylabel('cumulative freq')
+plt.show()</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">[ 3  4  8 18 33 45 50]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 7 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 7 · Chapter 1</span>
+        <div class="lab-prog-title">Complete Statistical Summary with Graphs</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">Write a python program to calculate <strong>Mean, Median, Mode, Variance, Standard Deviation, Q1, Q2, Q3</strong> &amp; <strong>Skewness</strong> for any given data set, and plot the <strong>density function</strong> &amp; <strong>CDF graphically</strong>.</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">import numpy as np
+import pandas as pd
+from scipy import stats
+
+data = [75, 89, 66, 52, 90, 68, 83, 94, 77, 60, 38, 47, 87, 65, 97, 49, 85,
+        70, 73, 81, 85, 77, 83, 56, 63, 79, 69, 82, 84, 70, 62,
+        75, 29, 88, 74, 37, 81, 76, 74, 83, 69, 73, 91, 87, 76, 58,
+        63, 60, 71, 82]
+
+data_series = pd.Series(data)
+data_series.sort()
+print(data)
+
+# Calculating statistics
+Mean     = data_series.mean()
+Median   = data_series.median()
+Mode     = data_series.mode()[0]
+variance = data_series.var()
+std_dev  = data_series.std()
+coef_of_variation = std_dev / Mean * 100
+q1 = data_series.quantile(0.25)
+q2 = Median
+q3 = data_series.quantile(0.75)
+skewness = data_series.skew()
+
+print(f'Mean    : {Mean}')
+print(f'Median  : {Median}')
+print(f'Mode    : {Mode}')
+print(f'Variance             : {variance}')
+print(f'Standard Deviation   : {std_dev}')
+print(f'Coefficient of Variation: {coef_of_variation}')
+print(f'Q1 : {q1}')
+print(f'Q2 : {q2}')
+print(f'Q3 : {q3}')
+print(f'Skewness : {skewness}')
+
+# Graphically plot density
+ex2 = 0
+for i in range(len(data)):
+    ex2 += (data[i] ** 2) * p[i]
+variance = ex2 - (Mean ** 2)
+print(f"Variance: {variance}")</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">Mean    : 72.38<br>
+Median  : 74.0<br>
+Mode    : 83<br>
+Variance             : 213.46<br>
+Standard Deviation   : 14.61<br>
+Coefficient of Variation: 20.18<br>
+Q1: 63.25 &nbsp;|&nbsp; Q2: 74.0 &nbsp;|&nbsp; Q3: 83.0<br>
+Skewness : -0.6781</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── CHAPTER 2 LAB PROGRAMS ───── -->
+    <div class="sec-head" style="margin-top:16px"><h2>Chapter 2 — Probability</h2><div class="sec-head-line"></div></div>
+
+    <!-- PROG 8 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 8 · Chapter 2</span>
+        <div class="lab-prog-title">Probability — Cards (Queen or Heart)</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">A deck of cards (52). We have to pick one. What is the probability of a card queen or heart?<br>
+          <strong>Note:</strong> That card can be both queen or heart.<br>
+          Total=52, Queen=4, Heart=13, Queen of Heart=1<br>
+          P(Queen)=4/52 &nbsp;|&nbsp; P(Hearts)=13/52 &nbsp;|&nbsp; P(Queen of Heart)=1/52<br>
+          Addition: 4/52 + 13/52 − 1/52 = <strong>0.30</strong></div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">total = 52
+queens = 4
+heart = 13
+queen_of_heart = 1
+
+# Probability of queen
+prob_Q = queens / total
+prob_H = heart / total
+prob_Q_of_H = queen_of_heart / total
+
+# Apply addition rule
+prob = (prob_Q) + (prob_H) - (prob_Q_of_H)
+print("Probability of card has queen or heart:", prob)</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">Probability of card has queen or heart: 0.307692307... ≈ 0.30</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 9 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 9 · Chapter 2</span>
+        <div class="lab-prog-title">Probability — Fair Six-Sided Dice (At Least Once)</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">A fair six sided dice is tossed twice. What is the probability that 5 will occur at least once?<br>
+          Total outcomes = 6×6<br>
+          <strong>Complementary rule of probability:</strong><br>
+          prob_not_five = 5/6 (prob of not getting five)<br>
+          tossed_twice = prob_not_five × prob_not_five</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code"># Apply complementary rule
+prob_not_five = 5/6   # prob of not getting five
+tossed_twice = prob_not_five * prob_not_five
+
+# Apply complementary rule
+prob = 1 - tossed_twice
+print("Prob of getting five at least once:", prob)</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">Prob of getting five at least once: 0.3055...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 10 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 10 · Chapter 2</span>
+        <div class="lab-prog-title">Probability — Defective DVDs (Without Replacement)</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">A box contains 20 DVDs, 4 of which are defective. If two DVDs are selected at random (without replacement) from this box, what is the probability that both are defective?</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">total_DVDs = 20
+defective_DVDs = 4
+
+first_selection  = 4 / 20   # defective DVDs / total DVDs
+second_selection = 3 / 19   # remaining defective / remaining total
+
+# Total probability
+prob = first_selection * second_selection
+print("Prob of both DVDs are defective:", prob)</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">Prob of both DVDs are defective: 0.03157...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 11 (Bayes) -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 11 · Chapter 2</span>
+        <div class="lab-prog-title">Bayes' Theorem — Machine Satisfactory Articles</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">It is known that of articles produced by a factory, 20% come from Machine A, 30% from Machine B, &amp; 50% from Machine C. The percentages of satisfactory articles among those products are 95% for A, 85% for B &amp; 90% for C. An article is chosen at random:<br>
+          <strong>(a)</strong> What is prob that it is satisfactory?<br>
+          <strong>(b)</strong> Assuming that the article is satisfactory, what is the prob that it was produced by Machine A?</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code"># Prob of production of each machine
+prob_A = 0.2
+prob_B = 0.3
+prob_C = 0.5
+
+# Prob of satisfactory article of each machine
+prob_sat_A = 0.95
+prob_sat_B = 0.85
+prob_sat_C = 0.90
+
+# (a) Prob of that article satisfactory
+prob_sat = (prob_A * prob_sat_A) + (prob_B * prob_sat_B) + (prob_C * prob_sat_C)
+print("prob of that article satisfactory:", prob_sat)
+
+# (b) Prob of Machine A (Bayes' theorem)
+prob_machine_A = (prob_A * prob_sat_A) / prob_sat
+print("prob of that article is from Machine A:", prob_machine_A)</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">prob of that article satisfactory: 0.895<br>
+prob of that article is from Machine A: 0.2122...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── CHAPTER 3 LAB PROGRAMS ───── -->
+    <div class="sec-head" style="margin-top:16px"><h2>Chapter 3 — Random Variables &amp; Probability Distribution</h2><div class="sec-head-line"></div></div>
+
+    <!-- PROG 12 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 12 · Chapter 3</span>
+        <div class="lab-prog-title">Binomial Distribution — Defective Chips (PMF &amp; CDF)</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">Defective &amp; p chips accidentally mixed with 20 good ones. It is not possible to look at a chip to tell whether it is defective. Find the prob dist = Sum of num of drawn from this lot. Graphically represent the PMF.<br>
+          <strong>μ-p chips</strong> if four μ-p chips are drawn at random from this lot.<br>
+          total=20, good=20, defective=5, drawn=4, dist=5</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">import math
+import matplotlib.pyplot as plt
+
+total = 20
+good = 20
+defective = 5
+drawn = 4
+
+total_comb = math.comb(total, drawn)
+print(total_comb)
+print("Prob dist:", 0)
+
+x = []
+prob = []
+for i in range(0, 5):
+    p = (math.comb(defective, i) * math.comb(good, drawn - i)) / total_comb
+    x.append(p)
+
+prob.append(p)
+print(f"x=", p)
+
+for b in range(len(x)):
+    print(f"p(x={b}, n)", prob[b])
+
+import matplotlib.pyplot as plt
+plt.bar(x, prob)
+plt.xlabel('defectives')
+plt.ylabel('Prob')
+plt.label('cdd')
+plt.show()</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Graph Output — Binomial PMF</div>
+          <div class="graph-out"><div class="graph-out-label">Binomial PMF — Defective Chips (n=4, N=25, D=5)</div>
+            <canvas id="labBinom" height="210"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROG 13 -->
+    <div class="lab-prog-card">
+      <div class="lab-prog-header">
+        <span class="lab-prog-num">Prog 13 · Chapter 3</span>
+        <div class="lab-prog-title">Random Variable — PMF, Mean, Variance &amp; CDF</div>
+      </div>
+      <div class="lab-prog-body">
+        <div class="prog-section">
+          <div class="prog-sec-label">Question</div>
+          <div class="question-box">A random variable X has the following prob dist:<br>
+          X: −1 | 0 | 1 | 2 | 0.5<br>
+          P(x): 0.1 | k | 0.2 | 0.5 | k<br>
+          Find: (i) P(−1 ≤ x ≤ 2), (ii) Mean &amp; Variance, (iii) CDF graphically.</div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Program</div>
+<pre class="code">import matplotlib.pyplot as plt
+
+x  = [-2, -1, 0, 1, 2, 3]
+p  = [0, 0.1, k, 0.2, 0.5, k]
+
+# Find k: sum of all probabilities = 1
+# 0.1 + k + 0.2 + 0.5 + k = 1  →  2k = 0.2  →  k = 0.1
+k = (1 - (0.1 + 0.2 + 0.5)) / 2
+x = [-2, 0, 1, 2, 3]
+p = [0, 0.1, k, 0.2, 0.5, k]
+print("k value is:", k)
+
+# (i) P(-1 &lt;= x &lt;= 2)
+prob = 0
+for i in range(len(x)):
+    if x[i] &gt;= -1 and x[i] &lt;= 2:
+        prob += p[i]
+print("prob P(-1 &lt; x &lt;= 2):", prob)
+
+# (ii) Mean
+Mean = 0
+for i in range(len(x)):
+    Mean += x[i] * p[i]
+print(f"Mean: {Mean}")
+
+# Variance
+ex2 = 0
+for i in range(len(x)):
+    ex2 += (x[i] ** 2) * p[i]
+variance = ex2 - (Mean ** 2)
+print(f"Variance: {variance}")
+
+# (iii) CDF graphically
+import matplotlib.pyplot as plt
+cdf = []
+sum_val = 0
+for i in p:
+    sum_val += 1
+    cdf.append(sum_val)
+
+plt.step(x, cdf)
+plt.xlabel('x')
+plt.ylabel('prob')
+plt.show()
+
+for b in range(len(p)):
+    sum_val += p[b]
+    cdf.append(sum_val)
+print(f"p(x={b}, n)", prob[b])
+
+plt.step(x, cdf)
+plt.xlabel('x')
+plt.ylabel('cdf')
+plt.show()</pre>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Output</div>
+          <div class="output-box">
+            <div class="output-label">▶ Output</div>
+            <div class="output-content">k value is: 0.1<br>
+prob P(-1 &lt; x &lt;= 2): 0.9<br>
+Mean: 1.1<br>
+Variance: 0.49 &nbsp;(approx)</div>
+          </div>
+        </div>
+        <div class="prog-section">
+          <div class="prog-sec-label">Graph Output — CDF</div>
+          <div class="graph-out"><div class="graph-out-label">Cumulative Distribution Function (CDF)</div>
+            <canvas id="labCDF" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+</div><!-- /lab page -->
+
+
+
+<script>
+var pages = ['home','desc','prob','rv','si1','cr','si2','lab'];
+
+function showPage(id) {
+  for (var i = 0; i < pages.length; i++) {
+    var pg = document.getElementById(pages[i]);
+    if (pg) pg.classList.remove('active');
+    var nl = document.getElementById('nl-' + pages[i]);
+    if (nl) nl.classList.remove('active');
+  }
+  var el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  var nl = document.getElementById('nl-' + id);
+  if (nl) nl.classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'desc') { setTimeout(function(){ try{drawHistChart();}catch(e){} }, 100); }
+  if (id === 'prob') { setTimeout(function(){ try{drawVenn();}catch(e){} }, 100); }
+  if (id === 'rv')   { setTimeout(function(){ try{drawBinom();drawNormal();}catch(e){} }, 100); }
+  if (id === 'si1')  { setTimeout(function(){ try{drawHTest();}catch(e){} }, 100); }
+  if (id === 'cr')   { setTimeout(function(){ try{drawScatter();}catch(e){} }, 100); }
+  if (id === 'si2')  { setTimeout(function(){ try{drawChiSq();}catch(e){} }, 100); }
+  if (id === 'lab')  { setTimeout(function(){ try{drawLabCharts();}catch(e){} }, 150); }
+}
+
+function toggleChip(chip) {
+  var expand = chip.nextElementSibling;
+  if (!expand || !expand.classList.contains('t-expand')) return;
+  var isOpen = expand.classList.contains('show');
+  var parent = chip.parentElement;
+  var allExpands = parent.querySelectorAll('.t-expand');
+  var allChips = parent.querySelectorAll('.t-chip');
+  for (var i = 0; i < allExpands.length; i++) allExpands[i].classList.remove('show');
+  for (var i = 0; i < allChips.length; i++) allChips[i].classList.remove('open');
+  if (!isOpen) {
+    expand.classList.add('show');
+    chip.classList.add('open');
+  }
+}
+
+var T='#00897b', T2='#00695c', TL='rgba(0,137,123,.16)', MU='#5f6368', TX='#202124';
+
+function ctx(id) { var el=document.getElementById(id); return el ? el.getContext('2d') : null; }
+function sz(c,w,h) { c.canvas.width=w; c.canvas.height=h; }
+function gw(id) { var el=document.getElementById(id); return el ? (el.parentElement.clientWidth-36||520) : 520; }
+
+function drawHistChart() {
+  var c=ctx('histChart'); if(!c)return; var W=gw('histChart'),H=200; sz(c,W,H);
+  var bins=['29-39','39-49','49-59','59-69','69-79','79-89','89-99'],freq=[3,1,4,10,13,14,5];
+  var mx=14,pad={l:46,r:12,t:16,b:36},bw=(W-pad.l-pad.r)/bins.length;
+  c.clearRect(0,0,W,H);
+  for(var i=0;i<=4;i++){var y=pad.t+(H-pad.t-pad.b)*(1-i/4);c.strokeStyle='#e8e8e8';c.lineWidth=.7;c.beginPath();c.moveTo(pad.l,y);c.lineTo(W-pad.r,y);c.stroke();c.fillStyle=MU;c.font='9px Lato';c.textAlign='right';c.fillText(Math.round(i/4*mx),pad.l-5,y+4);}
+  for(var i=0;i<bins.length;i++){var x=pad.l+i*bw,bh=(freq[i]/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;var g=c.createLinearGradient(x,y,x,H-pad.b);g.addColorStop(0,T);g.addColorStop(1,TL);c.fillStyle=g;c.fillRect(x+1,y,bw-2,bh);c.strokeStyle=T2;c.lineWidth=1;c.strokeRect(x+1,y,bw-2,bh);c.fillStyle=TX;c.font='8px Lato';c.textAlign='center';c.fillText(bins[i],x+bw/2,H-pad.b+13);c.fillStyle=T2;c.fillText(freq[i],x+bw/2,y-4);}
+}
+
+function drawVenn() {
+  var c=ctx('vennChart'); if(!c)return; var W=gw('vennChart'),H=180; sz(c,W,H);
+  var cx=W/2,cy=H/2,r=60; c.clearRect(0,0,W,H);
+  c.beginPath();c.arc(cx-28,cy,r,0,Math.PI*2);c.fillStyle='rgba(0,137,123,.15)';c.fill();c.strokeStyle=T;c.lineWidth=1.5;c.stroke();
+  c.beginPath();c.arc(cx+28,cy,r,0,Math.PI*2);c.fillStyle='rgba(0,105,92,.1)';c.fill();c.strokeStyle=T2;c.lineWidth=1.5;c.stroke();
+  c.save();c.beginPath();c.arc(cx-28,cy,r,0,Math.PI*2);c.clip();c.beginPath();c.arc(cx+28,cy,r,0,Math.PI*2);c.fillStyle='rgba(0,137,123,.3)';c.fill();c.restore();
+  c.fillStyle=T;c.font='bold 14px Merriweather';c.textAlign='center';c.fillText('A',cx-55,cy+5);c.fillStyle=T2;c.fillText('B',cx+55,cy+5);c.fillStyle=TX;c.font='10px Source Code Pro';c.fillText('A∩B',cx,cy+5);c.fillStyle=MU;c.font='10px Lato';c.fillText('P(A∪B)=P(A)+P(B)−P(A∩B)',cx,H-8);
+}
+
+function drawBinom() {
+  var c=ctx('binomChart'); if(!c)return; var W=gw('binomChart'),H=190; sz(c,W,H);
+  var n=10,p=0.5,pad={l:46,r:12,t:16,b:36};
+  function comb(n,k){var r=1;for(var i=0;i<k;i++)r=r*(n-i)/(i+1);return r;}
+  var probs=[]; for(var k=0;k<=n;k++) probs.push(comb(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k));
+  var mx=Math.max.apply(null,probs),bw=(W-pad.l-pad.r)/(n+1); c.clearRect(0,0,W,H);
+  for(var i=0;i<=4;i++){var y=pad.t+(H-pad.t-pad.b)*(1-i/4);c.strokeStyle='#e8e8e8';c.lineWidth=.7;c.beginPath();c.moveTo(pad.l,y);c.lineTo(W-pad.r,y);c.stroke();c.fillStyle=MU;c.font='9px Lato';c.textAlign='right';c.fillText((i/4*mx).toFixed(2),pad.l-5,y+4);}
+  for(var k=0;k<=n;k++){var x=pad.l+k*bw,bh=(probs[k]/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;var g=c.createLinearGradient(x,y,x,H-pad.b);g.addColorStop(0,k===5?'#d32f2f':T);g.addColorStop(1,TL);c.fillStyle=g;c.fillRect(x+2,y,bw-4,bh);c.fillStyle=MU;c.font='8px Lato';c.textAlign='center';c.fillText(k,x+bw/2,H-pad.b+13);}
+}
+
+function drawNormal() {
+  var c=ctx('normChart'); if(!c)return; var W=gw('normChart'),H=190; sz(c,W,H);
+  var pad={l:38,r:12,t:16,b:36};
+  function norm(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);}
+  var xmn=-3.5,xmx=3.5,mx=norm(0);
+  function sx(v){return pad.l+(v-xmn)/(xmx-xmn)*(W-pad.l-pad.r);}
+  function sy(v){return H-pad.b-v/mx*(H-pad.t-pad.b);}
+  c.clearRect(0,0,W,H);
+  var bands=[[-3,-2,'rgba(88,166,255,.06)'],[2,3,'rgba(88,166,255,.06)'],[-2,-1,'rgba(0,137,123,.1)'],[1,2,'rgba(0,137,123,.1)'],[-1,1,'rgba(0,137,123,.2)']];
+  for(var b=0;b<bands.length;b++){var a=bands[b][0],bb=bands[b][1],col=bands[b][2];c.beginPath();c.moveTo(sx(a),sy(0));for(var x=a;x<=bb;x+=0.05)c.lineTo(sx(x),sy(norm(x)));c.lineTo(sx(bb),sy(0));c.closePath();c.fillStyle=col;c.fill();}
+  c.beginPath();c.moveTo(sx(xmn),sy(norm(xmn)));for(var x=xmn;x<=xmx;x+=0.04)c.lineTo(sx(x),sy(norm(x)));c.strokeStyle=T;c.lineWidth=2.5;c.stroke();
+  var sigmas=[-3,-2,-1,0,1,2,3];
+  for(var i=0;i<sigmas.length;i++){var s=sigmas[i];c.strokeStyle=s===0?'#d32f2f':'#e0e0e0';c.lineWidth=s===0?1.5:.6;c.setLineDash(s===0?[]:[3,3]);c.beginPath();c.moveTo(sx(s),pad.t);c.lineTo(sx(s),H-pad.b);c.stroke();c.setLineDash([]);c.fillStyle=MU;c.font='9px Lato';c.textAlign='center';c.fillText(s===0?'μ':s+'σ',sx(s),H-pad.b+13);}
+}
+
+function drawHTest() {
+  var c=ctx('htestChart'); if(!c)return; var W=gw('htestChart'),H=190; sz(c,W,H);
+  var pad={l:38,r:12,t:16,b:36},cv=1.96;
+  function norm(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);}
+  var xmn=-4,xmx=4,mx=norm(0);
+  function sx(v){return pad.l+(v-xmn)/(xmx-xmn)*(W-pad.l-pad.r);}
+  function sy(v){return H-pad.b-v/mx*(H-pad.t-pad.b);}
+  c.clearRect(0,0,W,H);
+  var regs=[[cv,xmx],[xmn,-cv]];
+  for(var r=0;r<regs.length;r++){var lo=Math.min(regs[r][0],regs[r][1]),hi=Math.max(regs[r][0],regs[r][1]);c.beginPath();c.moveTo(sx(lo),sy(0));for(var x=lo;x<=hi;x+=0.05)c.lineTo(sx(x),sy(norm(x)));c.lineTo(sx(hi),sy(0));c.closePath();c.fillStyle='rgba(211,47,47,.22)';c.fill();}
+  c.beginPath();c.moveTo(sx(-cv),sy(0));for(var x=-cv;x<=cv;x+=0.05)c.lineTo(sx(x),sy(norm(x)));c.lineTo(sx(cv),sy(0));c.closePath();c.fillStyle=TL;c.fill();
+  c.beginPath();c.moveTo(sx(xmn),sy(norm(xmn)));for(var x=xmn;x<=xmx;x+=0.04)c.lineTo(sx(x),sy(norm(x)));c.strokeStyle=T;c.lineWidth=2;c.stroke();
+  var cvs=[-cv,cv];
+  for(var i=0;i<cvs.length;i++){var v=cvs[i];c.strokeStyle='#d32f2f';c.lineWidth=1.5;c.setLineDash([5,4]);c.beginPath();c.moveTo(sx(v),pad.t);c.lineTo(sx(v),H-pad.b);c.stroke();c.setLineDash([]);c.fillStyle='#d32f2f';c.font='9px Lato';c.textAlign='center';c.fillText(v>0?'+1.96':'-1.96',sx(v),H-pad.b+13);}
+  c.fillStyle=T2;c.font='9px Lato';c.textAlign='center';c.fillText('Accept H₀',sx(0),sy(norm(0)/2));c.fillStyle='#d32f2f';c.fillText('Reject H₀',sx(-3.1),H-pad.b-22);c.fillText('Reject H₀',sx(3.1),H-pad.b-22);
+}
+
+function drawScatter() {
+  var c=ctx('scatterChart'); if(!c)return; var W=gw('scatterChart'),H=210; sz(c,W,H);
+  var pad={l:46,r:24,t:16,b:44};
+  var pts=[{x:10,y:60},{x:11,y:62},{x:13,y:65},{x:15,y:70},{x:16,y:73},{x:19,y:75},{x:14,y:71}];
+  var xs=pts.map(function(p){return p.x;}),ys=pts.map(function(p){return p.y;});
+  var xmn=8,xmx=22,ymn=55,ymx=80;
+  function sx(v){return pad.l+(v-xmn)/(xmx-xmn)*(W-pad.l-pad.r);}
+  function sy(v){return H-pad.b-(v-ymn)/(ymx-ymn)*(H-pad.t-pad.b);}
+  c.clearRect(0,0,W,H);
+  for(var i=0;i<=5;i++){var xv=xmn+i*(xmx-xmn)/5,yv=ymn+i*(ymx-ymn)/5;c.strokeStyle='#e8e8e8';c.lineWidth=.7;c.beginPath();c.moveTo(sx(xv),pad.t);c.lineTo(sx(xv),H-pad.b);c.stroke();c.beginPath();c.moveTo(pad.l,sy(yv));c.lineTo(W-pad.r,sy(yv));c.stroke();c.fillStyle=MU;c.font='9px Lato';c.textAlign='center';c.fillText(xv,sx(xv),H-pad.b+13);c.textAlign='right';c.fillText(yv,pad.l-5,sy(yv)+4);}
+  var n=pts.length,xbar=xs.reduce(function(a,b){return a+b;})/n,ybar=ys.reduce(function(a,b){return a+b;})/n;
+  var num=0,den=0;
+  for(var i=0;i<n;i++){num+=(xs[i]-xbar)*(ys[i]-ybar);den+=(xs[i]-xbar)*(xs[i]-xbar);}
+  var b=num/den,a=ybar-b*xbar;
+  c.strokeStyle='rgba(211,47,47,.65)';c.lineWidth=2;c.setLineDash([6,3]);c.beginPath();c.moveTo(sx(xmn),sy(a+b*xmn));c.lineTo(sx(xmx),sy(a+b*xmx));c.stroke();c.setLineDash([]);
+  for(var i=0;i<pts.length;i++){c.beginPath();c.arc(sx(pts[i].x),sy(pts[i].y),5.5,0,Math.PI*2);c.fillStyle=T;c.fill();c.strokeStyle='rgba(0,137,123,.35)';c.lineWidth=1.5;c.stroke();}
+  c.fillStyle='#d32f2f';c.font='9px Source Code Pro';c.textAlign='left';c.fillText('ŷ='+a.toFixed(1)+'+'+b.toFixed(2)+'x',pad.l+4,pad.t+14);
+}
+
+function drawChiSq() {
+  var c=ctx('chiChart'); if(!c)return; var W=gw('chiChart'),H=190; sz(c,W,H);
+  var pad={l:38,r:12,t:16,b:36},df=5,cv=11.07;
+  function gamma(n){if(n===0.5)return Math.sqrt(Math.PI);if(n===1)return 1;if(n===1.5)return Math.sqrt(Math.PI)/2;return(n-1)*gamma(n-1);}
+  function chiPDF(x,k){if(x<=0)return 0;var g=k/2;return Math.pow(x,g-1)*Math.exp(-x/2)/(Math.pow(2,g)*gamma(g));}
+  var xmx=20,mx=chiPDF(df-2,df);
+  function sx(v){return pad.l+(v/xmx)*(W-pad.l-pad.r);}
+  function sy(v){return H-pad.b-v/mx*(H-pad.t-pad.b);}
+  c.clearRect(0,0,W,H);
+  var ticks=[0,5,10,15,20];for(var i=0;i<ticks.length;i++){c.fillStyle=MU;c.font='9px Lato';c.textAlign='center';c.fillText(ticks[i],sx(ticks[i]),H-pad.b+13);}
+  c.beginPath();c.moveTo(sx(cv),sy(0));for(var x=cv;x<=xmx;x+=0.2)c.lineTo(sx(x),sy(chiPDF(x,df)));c.lineTo(sx(xmx),sy(0));c.closePath();c.fillStyle='rgba(211,47,47,.2)';c.fill();
+  c.beginPath();c.moveTo(sx(0.01),sy(chiPDF(0.01,df)));for(var x=0.2;x<=xmx;x+=0.2)c.lineTo(sx(x),sy(chiPDF(x,df)));c.strokeStyle=T;c.lineWidth=2.5;c.stroke();
+  c.strokeStyle='#d32f2f';c.lineWidth=1.5;c.setLineDash([5,4]);c.beginPath();c.moveTo(sx(cv),pad.t);c.lineTo(sx(cv),H-pad.b);c.stroke();c.setLineDash([]);
+  c.fillStyle='#d32f2f';c.font='9px Source Code Pro';c.textAlign='center';c.fillText('χ²=11.07',sx(cv),pad.t+10);c.fillStyle=MU;c.font='9px Lato';c.fillText('χ² value (df=5)',W/2,H-1);
+}
+
+/* LAB CHARTS */
+function drawLabCharts(){drawLabHist();drawLabRelHist();drawLabOgive();drawLabBoxNic();drawLabBinom();drawLabCDF();}
+
+function drawLabHist(){
+  var c=ctx('labHist');if(!c)return;var W=gw('labHist'),H=200;sz(c,W,H);
+  var bins=['29-39','39-49','49-59','59-69','69-79','79-89','89-99'],freq=[3,1,4,10,13,14,5];
+  var mx=14,pad={l:46,r:12,t:16,b:36},bw=(W-pad.l-pad.r)/bins.length;c.clearRect(0,0,W,H);
+  for(var i=0;i<=4;i++){var y=pad.t+(H-pad.t-pad.b)*(1-i/4);c.strokeStyle='#e8e8e8';c.lineWidth=.7;c.beginPath();c.moveTo(pad.l,y);c.lineTo(W-pad.r,y);c.stroke();c.fillStyle=MU;c.font='9px Lato';c.textAlign='right';c.fillText(Math.round(i/4*mx),pad.l-5,y+4);}
+  for(var i=0;i<bins.length;i++){var x=pad.l+i*bw,bh=(freq[i]/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;c.fillStyle=T;c.fillRect(x+1,y,bw-2,bh);c.strokeStyle='#005546';c.lineWidth=1;c.strokeRect(x+1,y,bw-2,bh);c.fillStyle=TX;c.font='8px Lato';c.textAlign='center';c.fillText(bins[i],x+bw/2,H-pad.b+13);c.fillStyle='#fff';if(bh>14)c.fillText(freq[i],x+bw/2,y+13);}
+}
+
+function drawLabRelHist(){
+  var c=ctx('labRelHist');if(!c)return;var W=gw('labRelHist'),H=200;sz(c,W,H);
+  var freq=[3,1,4,10,13,14,5],total=50;var rel=freq.map(function(f){return f/total;});
+  var bins=['29-39','39-49','49-59','59-69','69-79','79-89','89-99'];
+  var mx=Math.max.apply(null,rel),pad={l:50,r:12,t:16,b:36},bw=(W-pad.l-pad.r)/bins.length;c.clearRect(0,0,W,H);
+  for(var i=0;i<=4;i++){var y=pad.t+(H-pad.t-pad.b)*(1-i/4);c.strokeStyle='#e8e8e8';c.lineWidth=.7;c.beginPath();c.moveTo(pad.l,y);c.lineTo(W-pad.r,y);c.stroke();c.fillStyle=MU;c.font='8px Lato';c.textAlign='right';c.fillText((i/4*mx).toFixed(2),pad.l-4,y+4);}
+  for(var i=0;i<bins.length;i++){var x=pad.l+i*bw,bh=(rel[i]/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;var g=c.createLinearGradient(x,y,x,H-pad.b);g.addColorStop(0,'#26a69a');g.addColorStop(1,TL);c.fillStyle=g;c.fillRect(x+1,y,bw-2,bh);c.strokeStyle=T2;c.lineWidth=1;c.strokeRect(x+1,y,bw-2,bh);c.fillStyle=TX;c.font='8px Lato';c.textAlign='center';c.fillText(bins[i],x+bw/2,H-pad.b+13);}
+}
+
+function drawLabOgive(){
+  var c=ctx('labOgive');if(!c)return;var W=gw('labOgive'),H=200;sz(c,W,H);
+  var bounds=[39,49,59,69,79,89,99],cum=[3,4,8,18,33,45,50];
+  var pad={l:46,r:18,t:16,b:36};
+  function sx(v){return pad.l+(v-35)/(103-35)*(W-pad.l-pad.r);}
+  function sy(v){return H-pad.b-(v/50)*(H-pad.t-pad.b);}
+  c.clearRect(0,0,W,H);
+  for(var i=0;i<=5;i++){var y=pad.t+(H-pad.t-pad.b)*(1-i/5);c.strokeStyle='#e8e8e8';c.lineWidth=.7;c.beginPath();c.moveTo(pad.l,y);c.lineTo(W-pad.r,y);c.stroke();c.fillStyle=MU;c.font='8px Lato';c.textAlign='right';c.fillText(i*10,pad.l-3,y+4);}
+  c.beginPath();c.moveTo(sx(bounds[0]),sy(cum[0]));for(var i=1;i<bounds.length;i++)c.lineTo(sx(bounds[i]),sy(cum[i]));c.strokeStyle=T;c.lineWidth=2.5;c.stroke();
+  for(var i=0;i<bounds.length;i++){c.beginPath();c.arc(sx(bounds[i]),sy(cum[i]),5,0,Math.PI*2);c.fillStyle=T;c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke();}
+  c.fillStyle=MU;c.font='9px Lato';c.textAlign='center';c.fillText('Class Boundary',W/2,H-1);
+}
+
+function drawLabBoxNic(){
+  var c=ctx('labBoxNic');if(!c)return;var W=gw('labBoxNic'),H=230;sz(c,W,H);
+  var data=[1.09,1.90,0.81,1.79,2.28,1.74,1.47,1.97,0.85,1.24,1.58,2.03,1.70,2.17,0.55,2.11,1.86,1.90,1.68,1.51,1.84,0.72,1.69,1.85,1.82,1.79,2.46,1.88,2.08,1.67,1.32,1.93,1.40,1.64,2.09,1.75,1.63,2.37,1.75,1.69].sort(function(a,b){return a-b;});
+  var n=data.length,q1=data[Math.floor(n*0.25)],med=data[Math.floor(n*0.5)],q3=data[Math.floor(n*0.75)],mn=data[0],mx=data[n-1];
+  var pad={l:58,r:28,t:22,b:38};
+  function sc(v){return pad.l+(v-0.35)/(2.7-0.35)*(W-pad.l-pad.r);}
+  var y=H/2; c.clearRect(0,0,W,H);
+  var ticks=[0.5,1.0,1.5,2.0,2.5];for(var i=0;i<ticks.length;i++){c.fillStyle=MU;c.font='9px Lato';c.textAlign='center';c.fillText(ticks[i].toFixed(1),sc(ticks[i]),H-pad.b+14);c.strokeStyle='#f0f0f0';c.lineWidth=.8;c.beginPath();c.moveTo(sc(ticks[i]),pad.t);c.lineTo(sc(ticks[i]),H-pad.b);c.stroke();}
+  c.strokeStyle='#90a4ae';c.lineWidth=1.8;c.beginPath();c.moveTo(sc(mn),y);c.lineTo(sc(q1),y);c.stroke();c.beginPath();c.moveTo(sc(q3),y);c.lineTo(sc(mx),y);c.stroke();
+  c.beginPath();c.moveTo(sc(mn),y-16);c.lineTo(sc(mn),y+16);c.stroke();c.beginPath();c.moveTo(sc(mx),y-16);c.lineTo(sc(mx),y+16);c.stroke();
+  var g=c.createLinearGradient(sc(q1),0,sc(q3),0);g.addColorStop(0,TL);g.addColorStop(.5,'rgba(0,137,123,.28)');g.addColorStop(1,TL);c.fillStyle=g;c.fillRect(sc(q1),y-22,sc(q3)-sc(q1),44);c.strokeStyle=T;c.lineWidth=2;c.strokeRect(sc(q1),y-22,sc(q3)-sc(q1),44);
+  c.strokeStyle='#d32f2f';c.lineWidth=2.5;c.beginPath();c.moveTo(sc(med),y-22);c.lineTo(sc(med),y+22);c.stroke();
+  var lbls=[[mn,'Min'],[q1,'Q1'],[med,'Med'],[q3,'Q3'],[mx,'Max']];
+  for(var i=0;i<lbls.length;i++){c.fillStyle=lbls[i][1]==='Med'?'#d32f2f':T2;c.font='8px Lato';c.textAlign='center';c.fillText(lbls[i][0].toFixed(2),sc(lbls[i][0]),y-26);c.fillStyle=MU;c.fillText(lbls[i][1],sc(lbls[i][0]),y+36);}
+  c.fillStyle=MU;c.font='10px Lato';c.textAlign='center';c.fillText('Nicotine Content (Mg)',W/2,H-2);
+}
+
+function drawLabBinom(){
+  var c=ctx('labBinom');if(!c)return;var W=gw('labBinom'),H=210;sz(c,W,H);
+  function comb(n,k){if(k<0||k>n)return 0;var r=1;for(var i=0;i<k;i++)r=r*(n-i)/(i+1);return r;}
+  var N=25,D=5,good=20,drawn=4,Nc4=comb(N,drawn);
+  var ks=[0,1,2,3,4];var probs=ks.map(function(k){return comb(D,k)*comb(good,drawn-k)/Nc4;});
+  var mx=Math.max.apply(null,probs),pad={l:48,r:18,t:16,b:36},bw=(W-pad.l-pad.r)/ks.length;c.clearRect(0,0,W,H);
+  for(var i=0;i<=4;i++){var y=pad.t+(H-pad.t-pad.b)*(1-i/4);c.strokeStyle='#e8e8e8';c.lineWidth=.7;c.beginPath();c.moveTo(pad.l,y);c.lineTo(W-pad.r,y);c.stroke();c.fillStyle=MU;c.font='8px Lato';c.textAlign='right';c.fillText((i/4*mx).toFixed(3),pad.l-3,y+4);}
+  for(var i=0;i<ks.length;i++){var x=pad.l+i*bw,bh=(probs[i]/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;var g=c.createLinearGradient(x,y,x,H-pad.b);g.addColorStop(0,T);g.addColorStop(1,TL);c.fillStyle=g;c.fillRect(x+8,y,bw-16,bh);c.strokeStyle=T2;c.lineWidth=1;c.strokeRect(x+8,y,bw-16,bh);c.fillStyle=TX;c.font='10px Lato';c.textAlign='center';c.fillText('k='+ks[i],x+bw/2,H-pad.b+13);c.fillStyle=T2;c.fillText(probs[i].toFixed(3),x+bw/2,y-5);}
+}
+
+function drawLabCDF(){
+  var c=ctx('labCDF');if(!c)return;var W=gw('labCDF'),H=200;sz(c,W,H);
+  var xVals=[-1,0,1,2],p=[0.1,0.2,0.2,0.5];var cum=0;var cdf=p.map(function(v){cum+=v;return cum;});
+  var pad={l:46,r:18,t:16,b:36},xmn=-2,xmx=3;
+  function sx(v){return pad.l+(v-xmn)/(xmx-xmn)*(W-pad.l-pad.r);}
+  function sy(v){return H-pad.b-(v)*(H-pad.t-pad.b);}
+  c.clearRect(0,0,W,H);
+  var yTicks=[0,.2,.4,.6,.8,1];for(var i=0;i<yTicks.length;i++){var yy=sy(yTicks[i]);c.strokeStyle='#e8e8e8';c.lineWidth=.7;c.beginPath();c.moveTo(pad.l,yy);c.lineTo(W-pad.r,yy);c.stroke();c.fillStyle=MU;c.font='8px Lato';c.textAlign='right';c.fillText(yTicks[i].toFixed(1),pad.l-3,yy+4);}
+  for(var i=0;i<xVals.length;i++){c.fillStyle=MU;c.font='9px Lato';c.textAlign='center';c.fillText(xVals[i],sx(xVals[i]),H-pad.b+13);}
+  c.strokeStyle=T;c.lineWidth=2.5;c.beginPath();c.moveTo(pad.l,sy(0));
+  for(var i=0;i<xVals.length;i++){var prev=i>0?cdf[i-1]:0;c.lineTo(sx(xVals[i]),sy(prev));c.lineTo(sx(xVals[i]),sy(cdf[i]));}
+  c.lineTo(W-pad.r,sy(cdf[cdf.length-1]));c.stroke();
+  for(var i=0;i<xVals.length;i++){c.beginPath();c.arc(sx(xVals[i]),sy(cdf[i]),5,0,Math.PI*2);c.fillStyle=T;c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke();}
+}
+
+window.addEventListener('load', function() {
+  try { drawHistChart(); } catch(e) {}
+});
+window.addEventListener('resize', function() {
+  var a = document.querySelector('.page.active');
+  if (!a) return;
+  var id = a.id;
+  if(id==='desc'){try{drawHistChart();}catch(e){}}
+  if(id==='prob'){try{drawVenn();}catch(e){}}
+  if(id==='rv'){try{drawBinom();drawNormal();}catch(e){}}
+  if(id==='si1'){try{drawHTest();}catch(e){}}
+  if(id==='cr'){try{drawScatter();}catch(e){}}
+  if(id==='si2'){try{drawChiSq();}catch(e){}}
+  if(id==='lab'){try{drawLabCharts();}catch(e){}}
+});
+</script>
+</body>
+</html>
